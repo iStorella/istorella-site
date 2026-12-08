@@ -520,8 +520,8 @@ const ALLP=[{"id":"ip18p","cat":"iPhone","fam":"","n":"iPhone 18 Pro","art":"pho
 // PREÇOS DO DIA: vêm de precos.json (gerado a partir da planilha). Preço = à venda; null = "Sob consulta"; false = oculto.
 // Linha atualizada todo dia pela planilha "iStorella Preços do Dia" (não editar à mão):
 const PRECOS_DO_DIA=window.PRECOS_EXT||{"atualizado":"2026-12-07","taxa":{"1":5.73,"2":6.28,"3":7.08,"4":7.88,"5":8.68,"6":9.48,"7":10.28,"8":11.08,"9":11.88,"10":12.68,"11":13.48,"12":14.28,"13":14.98,"14":15.73,"15":16.48,"16":17.23,"17":17.98,"18":18.73},"precos":{"ip18p|256GB":8990,"ip18p|512GB":10990,"ip18p|1TB":12990,"ip18p|2TB":null,"ip18pm|256GB":9990,"ip18pm|512GB":11690,"ip18pm|1TB":14799,"ip18pm|2TB":19990,"ipduo|256GB":15699,"ipduo|512GB":17199,"ipduo|1TB":23990,"iphone17pro8|256GB":8290,"iphone17pro8|512GB":9090,"iphone17pro8|1TB":null,"ip17pm|256GB":8590,"ip17pm|512GB":9699,"ip17pm|1TB":11599,"ip17pm|2TB":12790,"iphone17e29|256GB":5099,"ip17|256GB":5990,"iphone17air33|256GB":6299,"iphone17air33|512GB":7190,"iphone1636|128GB":5290,"iphone16e37|256GB":4390,"iphone1539|128GB":4490,"mbneo|8GB · 256GB":6190,"mbneo512|8GB · 512GB":6949,"mba5|16GB · 512GB":8790,"mba5|16GB · 1TB":11990,"mba5|24GB · 1TB":13990,"macbookairm515320|16GB · 512GB":11349,"macbookairm515320|16GB · 1TB":13490,"macbookairm515320|24GB · 1TB":15490,"macbookprom514232|16GB · 1TB":14799,"macbookprom514232|24GB · 1TB":null,"macbookprom514232|32GB · 1TB":20899,"macbookprom614234|16GB · 1TB":16990,"macbookprom614234|24GB · 1TB":null,"macbookprom614234|32GB · 1TB":null,"macbookprom5pro14238|24GB · 1TB":18990,"macbookprom5pro14238|24GB · 2TB":20990,"macbookprom5pro14238|48GB · 1TB":null,"macbookprom5pro16241|24GB · 1TB":21990,"macbookprom5pro16241|48GB · 1TB":28990,"mbpt|14.2” · 24GB · 1TB":25990,"mbpt|16.3” · 24GB · 1TB":30990,"macbookprom5max14244|36GB · 2TB":30899,"macbookprom5max14244|48GB · 2TB":null,"macbookprom5max14244|64GB · 2TB":null,"macbookprom5max16245|36GB · 2TB":31990,"macbookprom5max16245|48GB · 2TB":null,"macbookprom5max16245|64GB · 2TB":null,"macminim446|16GB · 256GB":6790,"macminim446|16GB · 512GB":7790,"macminim446|24GB · 512GB":null,"macminim5pro47|24GB · 512GB":null,"macminim5pro47|64GB · 1TB":null,"macminim648|16GB · 256GB":7799,"macminim648|16GB · 512GB":9490,"macminim648|24GB · 512GB":null,"macminim648|32GB · 1TB":null,"macminim4pro49|24GB · 512GB":12790,"macstudiom5max50|36GB · 512GB":23999,"imacm42451|16GB · 256GB":13490,"macbookprom4pro16252|24GB · 512GB":19999,"macbookprom4max16253|36GB · 1TB":null,"ipad11a163|128GB":3690,"ipad11a163|256GB":4590,"ipadair|128GB":5699,"ipadair|256GB":null,"ipadairm41316|128GB":null,"ipadairm41316|256GB":null,"ipadprom51128|256GB":null,"ipadprom51128|512GB":null,"ipadprom51330|256GB":10290,"ipadprom51330|512GB":11299,"ipadprom51330|1TB":null,"ipadmini735|128GB":4990,"ipadmini735|256GB":5990,"applewatchse325|40mm":2490,"applewatchse325|44mm":2499,"applewatchseries1240|42mm":3199,"applewatchseries1240|46mm":3990,"applewatchultra327|49mm":5490,"applewatchultra442|49mm":5999,"airpods41|Único":1290,"airpods4anc6|Único":1449,"airpods5estojodere18|Único":1549,"airpods3|Único":1999,"airpodsmaxusbc19|Único":3690,"magictrackpad0|Único":1790,"applepencilpro2|Único":1290,"applepencilusbc7|Único":1099,"airtagpack410|Único":1190,"magicmouseusbc21|Único":1199,"magicmouseusbcspac22|Único":1199}};
-let P=ALLP;
-const aplicaPrecos=j=>{if(!j||!j.precos)return;if(j.taxa)for(const k in j.taxa)TAXA[k]=j.taxa[k];P=ALLP.map(p=>{const caps={};for(const c in p.caps){const k=p.id+"|"+c;const v=k in j.precos?j.precos[k]:p.caps[c];if(v!==false)caps[c]=v}return{...p,caps}}).filter(p=>Object.keys(p.caps).length);for(const id in sel){const p=P.find(x=>x.id===id);if(!p||!(sel[id].cap in p.caps))delete sel[id]}};
+let P=ALLP;let COR={};const prc=(p,s)=>{const v=COR[p.id+'|'+s.cap+'|'+s.cor];return v===undefined?p.caps[s.cap]:v};
+const aplicaPrecos=j=>{if(!j||!j.precos)return;if(j.taxa)for(const k in j.taxa)TAXA[k]=j.taxa[k];COR={};for(const k in j.precos)if(k.split('|').length===3)COR[k]=j.precos[k];P=ALLP.map(p=>{const caps={};for(const c in p.caps){const k=p.id+"|"+c;const v=k in j.precos?j.precos[k]:p.caps[c];if(v!==false)caps[c]=v}return{...p,caps}}).filter(p=>Object.keys(p.caps).length);for(const id in sel){const p=P.find(x=>x.id===id);if(!p||!(sel[id].cap in p.caps))delete sel[id]}};
 const HEX={'Prateado':'#e3e4e6','Preto':'#1e1e1f','Azul':'#9fb6d6','Burgundy':'#5a1620','Laranja':'#e3793b','Roxo':'#c9b6e4','Branco':'#f5f5f2','Amarelo':'#f1df8c','Rosa':'#f2c9cf','Estelar':'#efe6d6','Meia-noite':'#2b3240','Preto espacial':'#2c2c2e','Cinza espacial':'#7d7e80','Dark Bronze':'#5b4a3a','Starlight':'#efe6d6'};
 const CATS=[['Campeões','star'],['iPhone','phone'],['Mac','laptop'],['iPad','tablet'],['Watch','watch'],['AirPods','pods'],['Acessórios','plug']];
 const CAMPEOES=['ip18pm','ip18p','ipduo','mbpt','ip17pm','mba5','mbneo','ipadair','airpods3'];
@@ -654,7 +654,7 @@ $('uso').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b
 
 const card=p=>{
   const caps=Object.keys(p.caps);const s=sel[p.id]||(sel[p.id]={cap:caps[0],cor:p.cores[0]});
-  const pix=p.caps[s.cap],de=p.de&&p.de[s.cap];const cons=pix==null;const off=de?Math.round((1-pix/de)*100):0;
+  const pix=prc(p,s),de=p.de&&p.de[s.cap];const cons=pix==null;const off=de?Math.round((1-pix/de)*100):0;
   return `<article class="card" id="c-${p.id}" data-pid="${p.id}"><a class="plate" href="#produto/${p.id}" aria-label="Ver detalhes: ${esc(p.n)}" style="--dev:${cx(p,s.cor)}">${IMG[p.id]&&IMG[p.id][s.cor]?`<img class="ph" src="fotos/${IMG[p.id][s.cor]}" alt="${esc(p.n+' '+s.cor)}" loading="lazy">`:ART[p.art]}${off?`<span class="off">-${off}%</span>`:''}</a>
   <div class="cb"><div><h3><a class="plink" href="#produto/${p.id}">${esc(p.n)}</a></h3>${p.st?`<div class="st">${esc(p.st.toUpperCase())}</div>`:''}</div>
   ${caps[0]!=='Único'&&caps[0]!=='Consulte'?`<div><div class="vl">${p.art==='watch'?'Tamanho':'Capacidade'}: <b>${esc(s.cap)}</b></div><div class="vars" role="radiogroup" aria-label="Capacidade de ${esc(p.n)}">${caps.map(c=>`<button class="vchip" role="radio" aria-checked="${c===s.cap}" data-id="${p.id}" data-k="cap" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`:''}
@@ -677,7 +677,7 @@ document.addEventListener('click',e=>{
   const v=e.target.closest('.card [data-k]');
   if(v){sel[v.dataset.id][v.dataset.k]=v.dataset.v;const p=P.find(x=>x.id===v.dataset.id);const el=v.closest('.card'),box=el.parentNode;el.outerHTML=card(p);const n=box.querySelector(`[data-pid="${p.id}"] [data-k="${v.dataset.k}"][data-v="${CSS.escape(v.dataset.v)}"]`);n&&n.focus();return}
   const a=e.target.closest('.card [data-add]');if(!a)return;const p=P.find(x=>x.id===a.dataset.add),s=sel[p.id];
-  add({key:p.id+s.cap+s.cor,n:`${p.n} ${s.cap!=='Único'?s.cap:''} ${s.cor}`.replace(/\s+/g,' ').trim(),tipo:'Lacrado',p:p.caps[s.cap]});
+  add({key:p.id+s.cap+s.cor,n:`${p.n} ${s.cap!=='Único'?s.cap:''} ${s.cor}`.replace(/\s+/g,' ').trim(),tipo:'Lacrado',p:prc(p,s)});
 });
 track.addEventListener('click',e=>{const b=e.target.closest('[data-prod]');if(!b||!b.dataset.prod)return;e.preventDefault();stop();if(P.find(p=>p.id===b.dataset.prod))location.hash='produto/'+b.dataset.prod});
 $('verTodos').onclick=e=>{pick('Todos')};
@@ -687,7 +687,7 @@ const pdp=$('produto');let pdpImg=0;const homeTitle=document.title;
 const fotos=p=>p.cores.filter(c=>IMG[p.id]&&IMG[p.id][c]);
 const pdpHTML=p=>{
   const caps=Object.keys(p.caps);const s=sel[p.id]||(sel[p.id]={cap:caps[0],cor:p.cores[0]});
-  const pix=p.caps[s.cap],de=p.de&&p.de[s.cap],off=de?Math.round((1-pix/de)*100):0,cons=pix==null;
+  const pix=prc(p,s),de=p.de&&p.de[s.cap],off=de?Math.round((1-pix/de)*100):0,cons=pix==null;
   const fs=fotos(p),img=IMG[p.id]&&IMG[p.id][s.cor];
   const msg=`Olá, iStorella! Vim pelo site e tenho uma dúvida sobre o ${p.n}${s.cap!=='Único'&&s.cap!=='Consulte'?' '+s.cap:''} ${s.cor}.`;
   const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
@@ -716,7 +716,7 @@ pdp.addEventListener('click',e=>{
   if(!pdpId)return;const p=P.find(x=>x.id===pdpId),s=sel[p.id];
   const k=e.target.closest('[data-pk]');if(k){s[k.dataset.pk]=k.dataset.v;pdp.innerHTML=pdpHTML(p);return}
   const g=e.target.closest('[data-gal]');if(g){const fs=fotos(p);const i=(fs.indexOf(s.cor)+ +g.dataset.gal+fs.length)%fs.length;s.cor=fs[i];pdp.innerHTML=pdpHTML(p);return}
-  if(e.target.closest('[data-padd]')){add({key:p.id+s.cap+s.cor,n:`${p.n} ${s.cap!=='Único'?s.cap:''} ${s.cor}`.replace(/\s+/g,' ').trim(),tipo:'Lacrado',p:p.caps[s.cap]});return}
+  if(e.target.closest('[data-padd]')){add({key:p.id+s.cap+s.cor,n:`${p.n} ${s.cap!=='Único'?s.cap:''} ${s.cor}`.replace(/\s+/g,' ').trim(),tipo:'Lacrado',p:prc(p,s)});return}
   const b=e.target.closest('[data-back]');if(b){e.preventDefault();history.pushState(null,'',location.pathname+location.search+'#catalogo');route();pick(b.dataset.back);setTimeout(()=>$('catalogo').scrollIntoView(),20)}
 });
 route();
