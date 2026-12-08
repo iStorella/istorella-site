@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iStorella Loja Apple</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a boutique Apple store at night, calm and premium
+   IDEA the store's own showroom: launch banner, category shelves, product cards like price tags on a lit counter
+   PICTURE launch banner carousel with a large drawn device; each card shows its device on a light plate tinted by the chosen colour
+   COLOUR brand black ground, white ink, gold #cba564 accent; green only for the WhatsApp close
+   TYPE Apple system font (SF Pro Display/Text on Apple devices), Inter fallback elsewhere
+   LAYOUT one centred 1040px column: banner, intro with 2x2 tiles, category shelf, sticky search + pills, catalog by family; phone stacks */
+:root{color-scheme:dark;--bg:#000;--ink:#f5f5f7;--mute:#9a9aa2;--card:#141414;--card2:#1c1c1e;--line:#2a2a2c;--acc:#cba564;--accl:#f3dc9a;--wa:#1fae55;--plate:#f2f2f4;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Roboto,sans-serif;--txt:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--txt);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.015em;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+.box{max-width:1040px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#000}
+.lnk{color:var(--acc);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.eb{font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.plate{overflow:hidden}.plate img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8%;box-sizing:border-box}
+</style>
+<script src="precos.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset=".55" stop-color="#cba564"/><stop offset="1" stop-color="#3a2a0c"/></linearGradient>
+<linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dbe2"/><stop offset="1" stop-color="#8d909a"/></linearGradient>
+</defs></svg>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);border-bottom:1px solid #161616}
+.top .box{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:58px;gap:12px}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{height:34px;width:auto;display:block}
+.tr{display:flex;justify-content:flex-end;gap:6px}
+.ico{position:relative;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;color:var(--ink);text-decoration:none}
+.ico svg{width:22px;height:22px}
+.ico span{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#000;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+
+</style>
+<header class="top"><div class="box">
+  <a class="logo" href="#inicio" aria-label="iStorella, início"><img src="logo.png" alt="iStorella" width="550" height="167"></a>
+  <div class="tr">
+    <a class="ico" id="waIcon" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.8 2 3.6 4 4.2l1.2-1.2 1.8.8-.4 1.6c-3.2.3-6.9-3-7.1-6.2l1.6-.5.8 1.8z" fill="currentColor" stroke="none"/></svg></a>
+    <button class="ico" id="openCart" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cartCount">0</span></button>
+  </div>
+</div></header>
+
+<style>
+.banner{position:relative;max-width:1400px;margin:10px auto 0;border-radius:28px;overflow:hidden;background:#000;border:1px solid #1d1a12}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;justify-items:center;text-align:center;padding:clamp(36px,5vw,64px) 20px 0;background:radial-gradient(60% 55% at 50% 82%,#3a2c0f 0%,#0b0905 55%,#000 100%)}
+.slide h1{font-size:clamp(30px,5.2vw,80px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:12px 0 16px;max-width:none;text-wrap:balance}
+.slide .eb{font-size:clamp(13px,1.4vw,16px);letter-spacing:.1em}
+.slide p{color:#c8c8cc;max-width:32em;margin:0 0 20px;font-size:clamp(16px,1.9vw,21px);font-weight:300}
+.slide .stx{display:grid;justify-items:center}
+.slide.light{background:#f5f5f7}
+.slide.light .art{aspect-ratio:1200/853;width:min(560px,90%);margin-bottom:0}
+.slide.light h1{color:#111}
+.slide.light p{color:#555}
+.slide.light .eb,.slide.light .lnk{color:#9a7432}
+.slide.split{grid-template-columns:minmax(0,1fr) auto;justify-items:stretch;text-align:left;align-items:start;padding-inline:clamp(20px,5vw,56px);background:#000}
+.slide.split .stx{justify-items:start}
+.slide.split h1{margin-top:0;font-size:clamp(34px,6vw,76px)}
+.slide.split .acts{justify-content:flex-end;padding-top:10px}
+.slide.split .art{grid-column:1/-1;justify-self:center;width:min(860px,100%);aspect-ratio:1400/621;align-self:center;margin-block:clamp(20px,4vw,48px)}
+@media(max-width:640px){.slide.split{grid-template-columns:minmax(0,1fr)}.slide.split .acts{justify-content:flex-start}}
+.acts{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.slide .art{width:min(620px,94%);aspect-ratio:2/1;margin-top:clamp(18px,3vw,32px)}
+.slide .art svg,.slide .art img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.dots{display:flex;gap:8px;justify-content:center;padding:14px 0 16px}
+.dots button{width:8px;height:8px;border-radius:4px;border:0;background:#4a4a4f;cursor:pointer;padding:0;transition:width .3s}
+.dots button[aria-current=true]{width:26px;background:var(--acc)}
+.navb{position:absolute;top:44%;width:44px;height:44px;border-radius:22px;border:1px solid #3a3020;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:22px}
+.navb.l{left:14px}.navb.r{right:14px}
+@media(max-width:600px){.navb{display:none}}
+</style>
+<section id="inicio" style="padding-inline:max(1.5vw,8px)">
+  <div class="banner" aria-roledescription="carrossel" aria-label="Novidades">
+    <div class="track" id="track"></div>
+    <button class="navb l" id="prevS" aria-label="Anterior">‹</button><button class="navb r" id="nextS" aria-label="Próximo">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<style>
+.intro{display:grid;gap:clamp(28px,4vw,40px);padding-block:clamp(44px,6vw,72px)}
+.intro .hd{text-align:center;display:grid;justify-items:center}
+.intro .hd .acts{justify-content:center}
+.intro h2{font-size:clamp(30px,4.2vw,46px);font-weight:600;letter-spacing:-.025em;margin:8px 0 10px}
+.intro p{color:#a1a1a6;margin:0 0 28px;max-width:36em;font-size:clamp(16px,1.7vw,19px);font-weight:300;line-height:1.5;text-align:center;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.tile{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;background:#1c1c1e;border:0;border-radius:16px;padding:16px}
+.tile i{width:36px;height:36px;border-radius:18px;background:#2b2618;display:grid;place-items:center;color:var(--acc)}
+.tile i svg{width:18px;height:18px}
+.tile b{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
+.tile small{color:#98989d;font-size:13.5px}
+.uso{display:none;flex-wrap:wrap;gap:8px;margin-top:16px}
+.uso.on{display:flex}
+.uso .btn[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){
+.intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(32px,4vw,56px);max-width:1240px}
+.intro .hd{text-align:left;justify-items:start}
+.intro .hd .acts{justify-content:flex-start}
+.intro p{text-align:left}
+.intro h2{font-size:clamp(38px,3.6vw,50px)}
+.intro .eb{font-size:14px;letter-spacing:.08em}
+.tiles{margin-top:0;gap:12px}
+.tile{grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 18px;border-radius:20px}
+.tile i{width:44px;height:44px;border-radius:22px}
+.tile i svg{width:20px;height:20px}
+.tile b{font-size:16px}
+.tile small{font-size:14.5px;line-height:1.6}
+.uso{justify-content:flex-start}}
+.uso{justify-content:center}
+</style>
+<section class="box intro">
+  <div class="hd">
+    <span class="eb" style="letter-spacing:.02em">iStorella</span>
+    <h2>O seu próximo Apple, com a experiência iStorella.</h2>
+    <p>Originais, lacrados e com nota fiscal. Pix ou até 18x, com entrega no mesmo dia em Piracicaba.</p>
+    <div class="acts"><a class="btn pri" href="#catalogo" id="verTodos">Ver todos os produtos</a><button class="lnk" id="ajuda" style="border:0;background:none;cursor:pointer">Me ajude a escolher ›</button></div>
+    <div class="uso" id="uso" role="group" aria-label="Escolher pelo uso"></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Lacrados</b><small>originais, com nota fiscal</small></span></div>
+    <div class="tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><b>Loja física</b><small>em Piracicaba</small></span></div>
+    <div class="tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></i><span><b>Até 18x</b><small>no cartão ou Pix à vista</small></span></div>
+    <div class="tile"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span><b>1 ano</b><small>de garantia Apple</small></span></div>
+  </div>
+</section>
+
+<style>
+.shelf{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:clamp(28px,4vw,44px) 0 24px}
+.shelf button{width:98px;min-height:100px;border-radius:18px;border:1px solid transparent;background:transparent;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:4px;padding:8px 4px;color:var(--ink)}
+.shelf button svg{width:24px;height:24px;color:#d6d6db}
+.shelf button b{font-size:14.5px;font-weight:500;margin-top:6px}
+.shelf button small{font-size:12.5px;color:var(--mute)}
+.shelf button[aria-pressed=true]{background:#1c1c1e;border-color:transparent}
+.shelf button[aria-pressed=true] b,.shelf button[aria-pressed=true] svg{color:var(--acc)}
+@media(max-width:600px){.shelf{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-inline:16px}.shelf button{flex:none;width:84px}}
+.bar{position:sticky;top:58px;z-index:20;background:rgba(0,0,0,.85);backdrop-filter:blur(14px);border-bottom:1px solid #161616}
+.bar .box{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.srch{position:relative;flex:0 1 240px}
+.srch input{width:100%;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card2);padding:0 14px 0 38px;font-size:16px}
+.srch svg{position:absolute;left:13px;top:12px;width:18px;height:18px;color:var(--mute)}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 0}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:14px}
+.pills button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff;font-weight:600}
+@media(max-width:600px){.srch{flex:1 1 100%}}
+</style>
+<section id="catalogo">
+  <div class="box shelf" id="shelf" role="group" aria-label="Categorias"></div>
+  <div class="bar"><div class="box">
+    <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busca" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label>
+    <div class="pills" id="pills" role="group" aria-label="Filtrar categoria"></div>
+  </div></div>
+
+<style>
+.cat{padding-top:36px}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.cat-h h2{font-size:clamp(28px,3vw,36px);font-weight:600}
+.cat-h span{color:var(--mute);font-size:14px}
+.fam{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);margin:22px 0 12px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.plate{position:relative;aspect-ratio:4/3;border-radius:14px;background:var(--plate);display:grid;place-items:center}
+.plate svg{height:72%;width:auto;max-width:80%}
+.off{position:absolute;top:10px;left:10px;background:#e0443c;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.semi{position:absolute;top:10px;left:10px;background:#000;color:var(--acc);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.cb{display:flex;flex-direction:column;gap:12px;padding:2px 4px 4px;flex:1}
+.cb h3{font-size:19px;font-weight:600}
+.st{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--acc);margin-top:4px}
+.vl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.vl b{color:var(--ink);font-weight:600}
+.vars{display:flex;flex-wrap:wrap;gap:6px}
+.vchip{min-height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;font-weight:600}
+.vchip[aria-checked=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.sws{display:flex;flex-wrap:wrap;gap:10px;padding:3px}
+.sw{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:var(--sw);cursor:pointer;padding:0;position:relative}
+.sw::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent}
+.sw[aria-checked=true]::after{border-color:var(--acc)}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;flex-wrap:wrap}
+.pr{display:flex;flex-direction:column;gap:1px}
+.pr s{color:var(--mute);font-size:13px}
+.pr .pix{font-family:var(--disp);font-size:24px;font-weight:700;white-space:nowrap}
+.pr .pix small{font-size:13px;font-weight:500;color:var(--mute)}
+.pr .cc{font-size:13px;white-space:nowrap}
+.pr .tt{font-size:12px;color:var(--mute);white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:22px;margin-top:30px}
+
+/* PÁGINA DO PRODUTO (abre ao clicar na foto ou no nome) */
+a.plate{text-decoration:none;color:inherit;cursor:pointer}
+.cb h3 a.plink{color:inherit;text-decoration:none}.cb h3 a.plink:hover{text-decoration:underline;text-underline-offset:3px}
+body.on-pdp>section:not(#produto){display:none}
+.pdp{padding-block:28px 64px}
+.pdp .back{display:inline-flex;gap:6px;color:var(--mute);font-size:14px;text-decoration:none;margin-bottom:18px}.pdp .back:hover{color:var(--ink)}
+.pdp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.gal-main{position:relative;aspect-ratio:1/1;border-radius:22px;background:var(--plate);display:grid;place-items:center;overflow:hidden}
+.gal-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%;box-sizing:border-box}
+.gal-main svg{height:62%;width:auto;max-width:78%}
+.gal-main .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#000;box-shadow:0 2px 10px rgba(0,0,0,.15);cursor:pointer;font-size:18px;line-height:1}
+.gal-main .nav.l{left:12px}.gal-main .nav.r{right:12px}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:64px;height:64px;border-radius:12px;background:var(--plate);border:2px solid transparent;padding:6px;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.pdp-info{display:flex;flex-direction:column;gap:18px}
+.pdp-info .kick{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--acc);text-transform:uppercase}
+.pdp-info h1{font-size:clamp(30px,4vw,44px);font-weight:600;margin-top:4px}
+.pdp-info .vchip{min-height:40px;padding:0 14px;font-size:14px}
+.pdp-info .sw{width:30px;height:30px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:4px}
+.pbox s{color:var(--mute);font-size:14px}.pbox .tag{display:inline-block;background:#e0443c;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.pbox .big{font-family:var(--disp);font-size:34px;font-weight:700}.pbox .big small{font-size:14px;font-weight:500;color:var(--mute)}
+.pbox .cc{font-size:15px}.pbox .tt{font-size:13px;color:var(--mute)}
+.pdp .addb{width:100%;min-height:52px;font-size:16px}
+.pdp .wlink{color:var(--accl);font-size:15px;text-decoration:none}.pdp .wlink:hover{text-decoration:underline}
+.ben{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ben div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ben b{display:block;font-size:14px;font-weight:600}.ben span{font-size:13px;color:var(--mute)}
+.pdp .more{margin-top:56px}.pdp .more .grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.pdp .more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pdp .more .grid{grid-template-columns:1fr}}.pdp .more h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:18px}
+@media(max-width:760px){.pdp-top{grid-template-columns:1fr}}
+</style>
+  <div class="box" id="lista"></div>
+  <p class="box" style="color:var(--mute);font-size:13px;margin-top:20px">Preços de exemplo para o protótipo. No site no ar, os valores vêm da tabela atualizada diariamente.</p>
+</section>
+
+<style>
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec h2{font-size:clamp(30px,4vw,44px);font-weight:600;margin:8px 0 10px}
+.sec .lead{color:var(--mute);max-width:34em;margin:0 0 28px}
+.buy{margin:clamp(40px,6vw,72px) auto;max-width:1240px;border-radius:32px;background:#111113;padding:clamp(44px,7vw,96px) clamp(20px,4vw,56px)}
+.buy .hd{text-align:center;display:grid;justify-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.buy .ebg{font-size:clamp(15px,1.6vw,18px);letter-spacing:.06em;color:#8e8e93}
+.buy h2{font-size:clamp(36px,5.4vw,64px);font-weight:600;letter-spacing:-.025em;margin:14px 0 16px}
+.buy .hd p{color:#8e8e93;font-size:clamp(16px,1.8vw,20px);font-weight:300;margin:0;max-width:36em;text-wrap:balance}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.tl div{padding-right:22px}
+.tl .n{display:flex;align-items:center;margin-bottom:22px}
+.tl .n em{font-style:normal;flex:none;width:44px;height:44px;border-radius:22px;background:#f5f5f7;color:#000;font-weight:600;display:grid;place-items:center}
+.tl .n i{flex:1;height:1px;background:#3a3a3c;margin-left:14px}
+.tl div:last-child .n i{display:none}
+.tl b{display:block;font-size:clamp(17px,1.7vw,20px);font-weight:600;margin-bottom:10px}
+.tl p{margin:0;color:#8e8e93;font-size:clamp(15px,1.5vw,17px);line-height:1.5}
+.conds{margin-top:clamp(36px,5vw,56px);background:#1f1f21;border-radius:28px;padding:clamp(24px,4vw,44px)}
+.conds h3{font-size:clamp(20px,2.2vw,26px);font-weight:600;margin-bottom:26px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.cg div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start}
+.cg svg{width:26px;height:26px;color:#f5f5f7;margin-top:4px}
+.cg b{display:block;font-size:clamp(16px,1.7vw,19px);font-weight:600;color:#f5f5f7;margin-bottom:2px}
+.cg span{color:#8e8e93;font-size:clamp(14px,1.5vw,17px)}
+@media(max-width:900px){.tl div{padding-right:12px}.tl .n em{width:38px;height:38px}.tl .n i{margin-left:10px}}
+@media(max-width:640px){.tl{grid-template-columns:minmax(0,1fr);gap:0}.tl div{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;padding:0 0 28px}.tl div:last-child{padding-bottom:0}.tl .n{grid-row:span 2;margin:0;align-self:start}.tl .n em{width:44px;height:44px}.tl .n i{position:absolute;left:21.5px;top:52px;bottom:6px;width:1px;height:auto;margin:0}.tl b{margin:10px 0 4px}}
+@media(max-width:620px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="como-comprar" style="padding-inline:max(1.5vw,10px)"><div class="buy">
+  <div class="hd">
+    <span class="ebg">COMO COMPRAR</span>
+    <h2>Compra simples.<br>Do começo ao fim.</h2>
+    <p>Cinco etapas, tudo pelo WhatsApp, com contrato digital e pagamento seguro.</p>
+  </div>
+  <div class="tl">
+    <div><span class="n"><em>1</em><i></i></span><b>Orçamento</b><p>Você recebe o orçamento e, aprovando, seguimos.</p></div>
+    <div><span class="n"><em>2</em><i></i></span><b>Contrato digital</b><p>Enviado para revisão e assinatura online, com validade jurídica.</p></div>
+    <div><span class="n"><em>3</em><i></i></span><b>Pagamento</b><p>Após a assinatura, o pagamento é feito de forma antecipada.</p></div>
+    <div><span class="n"><em>4</em><i></i></span><b>Encomenda</b><p>Com o pagamento confirmado, realizamos o pedido.</p></div>
+    <div><span class="n"><em>5</em><i></i></span><b>Entrega</b><p>Piracicaba / SP no mesmo dia. Demais regiões com envio imediato.</p></div>
+  </div>
+  <div class="conds">
+    <h3>Condições de pagamento</h3>
+    <div class="cg">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><b>Pix</b>Pagamento à vista, com o melhor preço</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M6.5 15h4"/></svg><span><b>Cartão de crédito</b>Em até 18x via link do Mercado Pago</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="15" height="10" rx="2"/><rect x="6" y="9" width="15" height="10" rx="2" fill="#1f1f21"/></svg><span><b>2 cartões</b>Divida o pagamento em dois cartões</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="8" y="7" width="13" height="10" rx="2"/><path d="M3 15l3-3 3 3M6 12v7"/></svg><span><b>Pix + cartão</b>Entrada no Pix e o restante parcelado</span></div>
+    </div>
+  </div>
+</div></section>
+
+
+
+<style>
+.sobre .hd{text-align:center;display:grid;justify-items:center;margin-bottom:clamp(32px,5vw,56px)}
+.sobre .ebg{font-size:clamp(14px,1.5vw,17px);letter-spacing:.1em;color:#8e8e93}
+.sobre h2{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.025em;margin:12px 0 0;max-width:13em}
+.txt{max-width:1040px;margin:0 auto;padding-inline:24px}
+.txt p{color:#8e8e93;font-size:clamp(16px,1.8vw,20px);font-weight:300;line-height:1.5;margin:0 0 .9em;text-align:justify;text-indent:1.25cm;hyphens:auto;-webkit-hyphens:auto}
+.txt p b{color:#fff;font-weight:600}
+.sg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.fotos{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111;aspect-ratio:4/5;position:sticky;top:90px}
+.fstage{position:absolute;inset:0}
+.fslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.fslide.on{opacity:1}
+.fslide img{width:100%;height:100%;object-fit:cover;display:block}
+.fph{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:20px;background:radial-gradient(80% 70% at 50% 35%,#3a2c0f,#0b0905 60%,#000)}
+.fph img{width:62%;height:auto}
+.fph span{color:#8e8e93;font-size:14px}
+.fdots{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:6px;justify-content:center}
+.fdots button{width:7px;height:7px;border-radius:4px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .3s}
+.fdots button[aria-current=true]{width:22px;background:var(--acc)}
+@media(max-width:760px){.sg{grid-template-columns:minmax(0,1fr)}.fotos{position:relative;top:0;aspect-ratio:4/3}}
+.addr{max-width:1040px;margin:clamp(32px,5vw,48px) auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.addr .info{display:grid;gap:12px;align-content:center;padding:8px 10px}
+.addr .info .wa1{justify-self:center;margin-top:4px}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:999px;background:var(--acc);color:#000;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.addr b{font-family:var(--disp);font-size:20px}
+.addr span{color:var(--mute);font-size:15px}
+.mapa{position:relative;display:block;border-radius:12px;overflow:hidden;align-self:stretch;min-height:260px;background:#1a1a1a;text-decoration:none;border:1px solid var(--line)}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.95) saturate(.6);transition:transform .4s}
+.mapa:hover img{transform:scale(1.04)}
+.pin{position:absolute;z-index:1;left:50%;top:46%;transform:translate(-50%,-100%);display:grid;justify-items:center}
+.pin svg{width:28px;height:36px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.pin em{order:-1;font-style:normal;background:#000;color:var(--acc);border:1px solid var(--acc);font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin-bottom:4px;white-space:nowrap}
+.mapa .go{position:absolute;left:50%;transform:translateX(-50%);bottom:12px}
+.addr .pbtn{color:#000;font-size:14px;width:200px;height:42px;min-height:42px;padding:0 12px;box-sizing:border-box}
+.mapa .osm{position:absolute;right:6px;top:6px;font-size:11px;color:#bbb;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px}
+.hrs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 18px;font-size:15px}
+.hrs b{font-weight:600;white-space:nowrap;font-size:15px}
+
+@media(max-width:560px){.addr{grid-template-columns:minmax(0,1fr)}.mapa{aspect-ratio:4/3}}
+</style>
+<section class="box sec sobre" id="sobre">
+  <div class="hd">
+    <span class="ebg">SOBRE A LOJA</span>
+    <h2>Feita para quem leva Apple a sério.</h2>
+  </div>
+  <div class="txt sg">
+  <div class="sgt">
+    <p>A iStorella é uma loja de Piracicaba especializada na importação de produtos Apple. Trabalhamos apenas com aparelhos originais, lacrados, com nota fiscal e um ano de garantia Apple — do iPhone ao Mac, do iPad aos AirPods.</p>
+    <p>Nosso atendimento é direto no WhatsApp: você tira dúvidas com quem entende, recebe o orçamento, assina um contrato digital e acompanha tudo até a entrega — no mesmo dia na nossa loja física em Piracicaba ou recebe no conforto de casa com frete grátis e seguro, para todo o Brasil.</p>
+    <p>Transparência antes da compra, segurança no envio e suporte depois dela. Aqui não entregamos apenas um produto Apple, e sim a experiência iStorella.</p>
+    <a class="lnk" href="https://www.instagram.com/istorella/" target="_blank" rel="noopener">Siga @istorella no Instagram ›</a>
+
+  </div>
+  <div class="fotos" id="fotos" aria-roledescription="carrossel" aria-label="Fotos da loja">
+    <div class="fstage" id="fstage"></div>
+    <div class="fdots" id="fdots"></div>
+  </div>
+</div>
+  <div class="addr">
+    <div class="info">
+  <b>Visite a loja</b>
+  <span>Avenida Rio das Pedras, 1400, Sala 2 (Container, Posto Petrobras)<br>Piracicamirim, Piracicaba - SP, <span style="white-space:nowrap">CEP 13420-590</span><br>Próximo à faculdade Anhembi Morumbi</span>
+  <div class="hrs"><span>Segunda a sexta</span><b>8h às 18h30</b><span>Sábado</span><b>8h às 13h</b><span>Domingo</span><b>Fechado</b></div>
+  <a class="pbtn wa1" id="waTop" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=iStorella%20Piracicaba&amp;query_place_id=ChIJ0c4OEAAxxpQRjfzDo_xNQnc" target="_blank" rel="noopener" aria-label="Abrir rota até a iStorella no Google Maps">
+    <img src="mapa.jpg" alt="Mapa da região da iStorella, na Avenida Rio das Pedras, em Piracicaba" width="760" height="394" loading="lazy">
+    <span class="pin" aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M20 50s16-17 16-29A16 16 0 0 0 4 21c0 12 16 29 16 29z" fill="#cba564" stroke="#000" stroke-width="2"/><circle cx="20" cy="21" r="6.5" fill="#000"/></svg><em>iStorella</em></span>
+    <span class="go pbtn">Como chegar</span>
+    <small class="osm">© OpenStreetMap</small>
+  </a>
+  </div>
+</section>
+
+<style>
+.rvsec .ebg{font-size:clamp(14px,1.5vw,17px);letter-spacing:.1em;color:var(--acc)}
+.rvtop{display:block}
+.h2row{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;margin-bottom:12px}
+.h2row h2{margin:12px 0 0!important}
+.rvbar{display:flex;justify-content:flex-end;margin-top:8px}
+.score{display:flex;align-items:center;gap:14px}
+
+.score b{font-family:var(--disp);font-size:clamp(52px,6vw,72px);line-height:.95;letter-spacing:-.03em;font-weight:600}
+.score .w{color:#fff;letter-spacing:3px;font-size:22px;display:block}
+.score small{display:block;color:#8e8e93;font-size:clamp(14px,1.5vw,17px);margin-top:4px}
+.rvsec h2{font-size:clamp(32px,4.4vw,50px);font-weight:600;letter-spacing:-.025em;margin:12px 0 12px}
+.rvsec .sub{color:#8e8e93;font-size:clamp(15px,1.7vw,19px);font-weight:300;margin:0 0 18px}
+.rvs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:26px 0 4px}
+.rvs::-webkit-scrollbar{display:none}
+.rv{flex:0 0 min(420px,86%);min-width:0;scroll-snap-align:start;background:#1a1a1a;border-radius:26px;padding:26px 24px;display:flex;flex-direction:column;gap:16px;margin:0}
+.rv .y{color:#f5b82e;letter-spacing:3px;font-size:18px}
+.rv p{margin:0;font-size:clamp(15px,1.6vw,17px);line-height:1.6;color:#d1d1d6;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.who{display:flex;gap:14px;align-items:center;margin-top:auto}
+.who b{display:block;font-size:16px;font-weight:600;color:#fff}
+.who small{color:#8e8e93;font-size:14px}
+.av{width:44px;height:44px;border-radius:22px;background:#2c2c2e;color:#fff;font-weight:600;font-size:15px;display:grid;place-items:center;flex:none}
+.rvnav{display:flex;gap:8px}
+.rvnav button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:20px}
+</style>
+<section class="box sec rvsec" id="avaliacoes" style="padding-top:0">
+<div class="rvtop">
+  <span class="ebg">AVALIAÇÕES</span>
+  <div class="h2row"><h2>Quem compra, recomenda.</h2><div class="score"><b>5,0</b><span><span class="w" aria-label="5 de 5 estrelas">★★★★★</span><small>17 avaliações no Google</small></span></div></div>
+  <p class="sub">Avaliações públicas de clientes no nosso perfil do Google.</p>
+  <div class="acts" style="justify-content:flex-start"><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=iStorella%20Piracicaba&amp;query_place_id=ChIJ0c4OEAAxxpQRjfzDo_xNQnc" target="_blank" rel="noopener">Ver todas as avaliações ›</a></div>
+</div>
+  <div class="rvbar"><div class="rvnav"><button id="rvP" aria-label="Avaliação anterior">‹</button><button id="rvN" aria-label="Próxima avaliação">›</button></div></div>
+  <div class="rvs" id="rvs" tabindex="0" aria-label="Avaliações de clientes no Google"></div>
+</section>
+
+<style>
+.ig{border-block:1px solid #161616}
+.ig .top2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:26px}
+.ig .lead a{color:var(--acc);text-decoration:none;font-weight:600}
+.igst{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.igst div{text-align:right}
+.igst b{display:block;font-family:var(--disp);font-size:30px;line-height:1.1}
+.igst span{color:var(--mute);font-size:13px}
+.feed{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.feed::-webkit-scrollbar{display:none}
+.post{flex:0 0 min(240px,70%);min-width:0;scroll-snap-align:start;aspect-ratio:4/5;border-radius:20px;border:1px solid #2c2414;background:radial-gradient(90% 70% at 30% 20%,#3a2c0f,#0b0905 60%,#000);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px;position:relative;overflow:hidden}
+.post:hover{border-color:var(--acc)}
+.post .ty{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--acc);font-weight:600}
+.post .ty svg{width:20px;height:20px}
+.post p{margin:0;font-family:var(--disp);font-size:19px;line-height:1.2;font-weight:600}
+.post small{color:var(--mute);font-size:12px}
+@media(max-width:760px){.ig .top2{grid-template-columns:minmax(0,1fr)}.igst{justify-content:flex-start}.igst div{text-align:left}}
+</style>
+<section class="sec ig" id="instagram"><div class="box">
+  <div class="top2">
+    <div>
+      <span class="eb">INSTAGRAM</span>
+      <h2>Acompanhe a iStorella de perto.</h2>
+      <p class="lead" style="margin-bottom:22px">Lançamentos, bastidores das encomendas e cada cliente retirando o seu Apple. Tudo no <a href="https://www.instagram.com/istorella/" target="_blank" rel="noopener">@istorella</a>.</p>
+      <div class="acts" style="justify-content:flex-start"><a class="btn pri" href="https://www.instagram.com/istorella/" target="_blank" rel="noopener">Seguir no Instagram</a><a class="lnk" href="https://www.instagram.com/istorella/reel/Ddj4xnjKTnZ/" target="_blank" rel="noopener">Ver publicação em destaque ›</a></div>
+    </div>
+    <div class="igst"><div><b>3,6 mil</b><span>seguidores</span></div><div><b>+500</b><span>sonhos realizados</span></div><div><b>234</b><span>publicações</span></div></div>
+  </div>
+  <div class="feed" id="feed" tabindex="0" aria-label="Publicações recentes do Instagram"></div>
+</div></section>
+
+<style>
+.feats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px clamp(8px,1.5vw,16px);padding-block:clamp(40px,6vw,64px);align-items:start}
+.feats div{display:grid;justify-items:center;text-align:center;gap:10px;align-content:start}
+.feats i{color:#a1a1a6;height:28px}
+.feats i svg{width:28px;height:28px;display:block}
+.feats b{display:block;font-size:clamp(13px,1.55vw,15px);font-weight:600;color:#f5f5f7;line-height:1.3;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.feats small{display:block;color:#8e8e93;font-size:clamp(12px,1.35vw,13.5px);margin-top:2px}
+@media(max-width:600px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.feats div:last-child{grid-column:1/-1}}
+footer{border-top:1px solid #1d1d1f;color:#8e8e93;font-size:13.5px;padding-block:36px 44px;text-align:center}
+footer .box{display:grid;justify-items:center;gap:14px}
+footer .flogo{height:30px;width:auto}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;font-size:14.5px}
+footer nav a{color:#d1d1d6;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer nav a:hover{color:var(--acc)}
+footer p{margin:0;max-width:60em}
+</style>
+<section id="produto" class="box pdp" hidden></section>
+<div class="box feats"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Produtos originais</b><small>Lacrados e com nota fiscal</small></span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg></i><span><b>Frete grátis com seguro</b><small>Para todo o Brasil</small></span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/></svg></i><span><b>Até 18x no cartão</b><small>Com segurança</small></span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span><b>1 ano de garantia</b><small>Garantia Apple</small></span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5l1.2-3.6A8 8 0 1 1 8.4 19z"/><path d="M9 10.5h6M9 13.5h4"/></svg></i><span><b>Atendimento especializado</b><small>Antes, durante e depois</small></span></div></div>
+<footer><div class="box">
+  <img class="flogo" src="logo.png" alt="iStorella">
+  <p>Atendimento via WhatsApp · Pedidos sujeitos à disponibilidade de estoque.</p>
+  <nav aria-label="Rodapé"><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/istorella/" target="_blank" rel="noopener">Instagram</a><a href="#catalogo">Produtos</a><a href="#como-comprar">Como comprar</a><a href="#sobre">Sobre</a><a href="#avaliacoes">Avaliações</a></nav>
+  <p>iStorella · CANETTO APARELHOS ELETRONICOS LTDA · CNPJ 63.538.491/0001-49</p>
+  <p>© 2026 iStorella. Todos os direitos reservados. Apple, iPhone, iPad, Mac, Apple Watch e AirPods são marcas da Apple Inc. A iStorella é uma revenda independente.</p>
+</div></footer>
+
+<style>
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.on{display:block}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.panel{position:absolute;top:0;right:0;height:100%;width:min(430px,100%);background:#0c0c0c;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.panel header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.panel h3{font-size:22px}
+.pbody{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:14px;align-content:start}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:15px}
+.line small{color:var(--mute)}
+.q{display:flex;gap:6px;align-items:center}
+.q button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fld input,.fld select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);padding:0 12px;font-size:16px;color:var(--ink)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#000;font-weight:600}
+.tot{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.big{font-family:var(--disp);font-size:26px;font-weight:700;white-space:nowrap}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff;width:100%}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <aside class="panel" role="dialog" aria-label="Sacola">
+    <header><h3>Sua sacola</h3><button class="btn" id="closeCart">Fechar</button></header>
+    <div class="pbody">
+      <div id="lines"></div>
+      <div class="fld">Forma de pagamento<div class="seg" id="paySeg"><button data-p="pix" aria-pressed="true">Pix</button><button data-p="cartao" aria-pressed="false">Cartão</button><button data-p="misto" aria-pressed="false">Pix + cartão</button></div></div>
+      <label class="fld" id="parcWrap" hidden>Parcelas no cartão<select id="parc"></select></label>
+      <label class="fld">Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>
+      <label class="fld">Retirada ou entrega<select id="entrega"><option>Retirar na loja em Piracicaba</option><option>Entrega (informar CEP)</option></select></label>
+      <label class="fld" id="cepWrap" hidden>CEP<input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></label>
+    </div>
+    <div class="tot">
+      <div id="totTxt"></div>
+      <a class="btn wa" id="waGo" href="#" target="_blank" rel="noopener">Finalizar pedido no WhatsApp</a>
+      <span class="note">Você revisa a mensagem antes de enviar. Nada é cobrado pelo site.</span>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+const WA='5519997631923';
+// Taxas reais da maquininha (Mercado Pago, cadastradas no Mercado Phone)
+const TAXA={1:5.73,2:6.28,3:7.08,4:7.88,5:8.68,6:9.48,7:10.28,8:11.08,9:11.88,10:12.68,11:13.48,12:14.28,13:14.98,14:15.73,15:16.48,16:17.23,17:17.98,18:18.73};
+
+// CAPA: banners do topo (no site no ar vêm da aba "Capa" da planilha)
+const CAPA=[
+ {selo:'LANÇAMENTO',titulo:'MacBook Pro agora com tela Touch',texto:'O novo Macbook Pro PROLED XDR Display. Já chegou na iStorella. Garanta o seu!',botao:'Ver mais',produto:'mbpt',arte:'mbpt',foto:'mbpt.png',tema:'dark',layout:'center'},
+ {selo:'LANÇAMENTO',titulo:'iPhone Duo',texto:'O primeiro iPhone dobrável da Apple. Encomende o seu na iStorella.',botao:'Ver mais',produto:'ipduo',arte:'duo',foto:'duo.jpg',tema:'light',layout:'center'},
+ {selo:'',titulo:'iPhone 18 Pro',texto:'Pro em cada detalhe.',botao:'Ver mais',produto:'ip18p',arte:'pro',foto:'pro.jpg',tema:'dark',layout:'split'}
+];
+
+// CATÁLOGO: modelos, capacidades, cores e valores (Pix) — base copiada do site The Place em 07/12/2026. No site no ar vem da planilha de preços.
+const ALLP=[{"id":"ip18p","cat":"iPhone","fam":"","n":"iPhone 18 Pro","art":"phone","uso":["fotos","pro"],"caps":{"256GB":8990,"512GB":10490,"1TB":12990,"2TB":16990},"cores":["Burgundy","Black","Glacier Blue","Silver"],"hex":{"Burgundy":"#4a121a","Black":"#1e1e1f","Glacier Blue":"#b0c4de","Silver":"#e3e4e6"},"st":"Lançamento"},{"id":"ip18pm","cat":"iPhone","fam":"","n":"iPhone 18 Pro Max","art":"phone","uso":["fotos","pro"],"caps":{"256GB":9690,"512GB":11690,"1TB":13990,"2TB":19990},"cores":["Burgundy","Black","Glacier Blue","Silver"],"hex":{"Burgundy":"#4a121a","Black":"#1e1e1f","Glacier Blue":"#b0c4de","Silver":"#e3e4e6"},"st":"Lançamento"},{"id":"ipduo","cat":"iPhone","fam":"","n":"iPhone Duo","art":"phone","uso":["fotos"],"caps":{"256GB":15590,"512GB":16390,"1TB":23990},"cores":["Night Sky","Star White"],"hex":{"Night Sky":"#394452","Star White":"#f7f6f5"},"st":"Lançamento"},{"id":"iphone17pro8","cat":"iPhone","fam":"","n":"iPhone 17 Pro","art":"phone","uso":["custo","fotos","pro"],"caps":{"256GB":7990,"512GB":8990,"1TB":9890},"cores":["Cosmic Orange","Silver","Deep Blue"],"hex":{"Cosmic Orange":"#ff6a00","Silver":"#e3e4e6","Deep Blue":"#214c7d"},"st":"Oferta limitada"},{"id":"ip17pm","cat":"iPhone","fam":"","n":"iPhone 17 Pro Max","art":"phone","uso":["custo","fotos","pro"],"caps":{"256GB":7990,"512GB":9690,"1TB":11590,"2TB":12790},"cores":["Cosmic Orange","Deep Blue","Silver"],"hex":{"Cosmic Orange":"#ff6a00","Deep Blue":"#214c7d","Silver":"#c9cbcb"},"st":"Últimas unidades"},{"id":"iphone17e29","cat":"iPhone","fam":"","n":"iPhone 17e","art":"phone","uso":["custo","fotos"],"caps":{"256GB":4990},"cores":["Branco","Preto","Rosa-pálido"],"hex":{"Branco":"#F3F3F1","Preto":"#1E1E1F","Rosa-pálido":"#F3D9DC"},"st":""},{"id":"ip17","cat":"iPhone","fam":"","n":"iPhone 17","art":"phone","uso":["custo","fotos"],"caps":{"256GB":5990},"cores":["Lavanda","Azul-névoa","Verde-acinzentado","Preto","Branco"],"hex":{"Lavanda":"#D8CBE2","Azul-névoa":"#AFC7D9","Verde-acinzentado":"#7D9185","Preto":"#1E1E1F","Branco":"#F3F3F1"},"st":""},{"id":"iphone17air33","cat":"iPhone","fam":"","n":"iPhone 17 Air","art":"phone","uso":["custo","estudos","fotos"],"caps":{"256GB":6190,"512GB":7190},"cores":["Azul-céu","Preto-espacial","Branco-nuvem","Dourado-claro"],"hex":{"Azul-céu":"#AFC8E4","Preto-espacial":"#20242A","Branco-nuvem":"#F4F3EF","Dourado-claro":"#E3D1A4"},"st":""},{"id":"iphone1636","cat":"iPhone","fam":"","n":"iPhone 16","art":"phone","uso":["custo","fotos"],"caps":{"128GB":5290},"cores":["Ultramarino","Verde","Rosa","Branco","Preto"],"hex":{"Ultramarino":"#315A9A","Verde":"#B7D7C2","Rosa":"#E6B8C1","Branco":"#F3F3F1","Preto":"#1E1E1F"},"st":""},{"id":"iphone16e37","cat":"iPhone","fam":"","n":"iPhone 16e","art":"phone","uso":["custo","fotos"],"caps":{"256GB":4390},"cores":["Branco","Preto"],"hex":{"Branco":"#F3F3F1","Preto":"#1E1E1F"},"st":""},{"id":"iphone1539","cat":"iPhone","fam":"","n":"iPhone 15","art":"phone","uso":["custo","fotos"],"caps":{"128GB":4490},"cores":["Azul","Rosa","Preto"],"hex":{"Azul":"#cfe0ea","Rosa":"#f1d3d9","Preto":"#35393b"},"st":""},{"id":"mbneo","cat":"Mac","fam":"MacBook Neo","n":"MacBook Neo A18 Pro 13”","art":"laptop","uso":["estudos","pro","trabalho"],"caps":{"8GB · 256GB":5690},"cores":["Indigo","Silver","Blush","Citrus"],"hex":{"Indigo":"#5669a8","Silver":"#e3e4e6","Blush":"#e5b7b7","Citrus":"#e3d458"},"st":"Pronta entrega"},{"id":"mbneo512","cat":"Mac","fam":"MacBook Neo","n":"MacBook Neo A18 Pro 13” Touch ID","art":"laptop","uso":["estudos","pro","trabalho"],"caps":{"8GB · 512GB":6690},"cores":["Indigo","Silver","Blush","Citrus"],"hex":{"Indigo":"#5669a8","Silver":"#e3e4e6","Blush":"#e5b7b7","Citrus":"#e3d458"},"st":"Pronta entrega"},{"id":"mba5","cat":"Mac","fam":"MacBook Air M5","n":"MacBook Air M5 13.6”","art":"laptop","uso":["estudos","trabalho"],"caps":{"16GB · 512GB":8790,"16GB · 1TB":11990,"24GB · 1TB":13990},"cores":["Prata","Meia-noite","Estelar","Azul-céu"],"hex":{"Prata":"#e3e4e6","Meia-noite":"#202124","Estelar":"#e7e4da","Azul-céu":"#afc8e4"},"st":"Últimas unidades"},{"id":"macbookairm515320","cat":"Mac","fam":"MacBook Air M5","n":"MacBook Air M5 15.3”","art":"laptop","uso":["estudos","trabalho"],"caps":{"16GB · 512GB":10990,"16GB · 1TB":13490,"24GB · 1TB":15490},"cores":["Prata","Meia-noite","Estelar","Azul-céu"],"hex":{"Prata":"#E3E4E6","Meia-noite":"#202124","Estelar":"#E7E4DA","Azul-céu":"#AFC8E4"},"st":"Últimas unidades"},{"id":"macbookprom514232","cat":"Mac","fam":"MacBook Pro M5","n":"MacBook Pro M5 14.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"16GB · 1TB":14490,"24GB · 1TB":18490,"32GB · 1TB":19990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#20242a","Silver":"#e3e4e6"},"st":"Pronta entrega"},{"id":"macbookprom614234","cat":"Mac","fam":"MacBook Pro M6","n":"MacBook Pro M6 14.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"16GB · 1TB":16990,"24GB · 1TB":19990,"32GB · 1TB":22990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#252628","Silver":"#c8c8c6"},"st":"Pronta entrega"},{"id":"macbookprom5pro14238","cat":"Mac","fam":"MacBook Pro M5 Pro","n":"MacBook Pro M5 Pro 14.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"24GB · 1TB":18990,"24GB · 2TB":20990,"48GB · 1TB":22990},"cores":["Preto-espacial","Prata"],"hex":{"Preto-espacial":"#20242A","Prata":"#E3E4E6"},"st":"Pronta entrega"},{"id":"macbookprom5pro16241","cat":"Mac","fam":"MacBook Pro M5 Pro","n":"MacBook Pro M5 Pro 16.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"24GB · 1TB":21990,"48GB · 1TB":28990},"cores":["Preto-espacial","Prata"],"hex":{"Preto-espacial":"#20242a","Prata":"#e3e4e6"},"st":"Pronta entrega"},{"id":"mbpt","cat":"Mac","fam":"MacBook Pro M5 Pro","n":"MacBook Pro M5 Pro PROLED XDR (tela Touch)","art":"laptop","uso":["pro","trabalho"],"caps":{"14.2” · 24GB · 1TB":25990,"16.3” · 24GB · 1TB":30990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#252628","Silver":"#c8c8c6"},"st":"Lançamento"},{"id":"macbookprom5max14244","cat":"Mac","fam":"MacBook Pro M5 Max","n":"MacBook Pro M5 Max 14.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"36GB · 2TB":28990,"48GB · 2TB":34990,"64GB · 2TB":35990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#20242a","Silver":"#e3e4e6"},"st":"Somente encomenda"},{"id":"macbookprom5max16245","cat":"Mac","fam":"MacBook Pro M5 Max","n":"MacBook Pro M5 Max 16.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"36GB · 2TB":31990,"48GB · 2TB":36990,"64GB · 2TB":41990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#20242a","Silver":"#e3e4e6"},"st":"Pronta entrega"},{"id":"macminim446","cat":"Mac","fam":"Mac mini","n":"Mac mini M4","art":"mini","uso":["estudos","trabalho"],"caps":{"16GB · 256GB":6590,"16GB · 512GB":6990,"24GB · 512GB":10990},"cores":["Prata"],"hex":{"Prata":"#E3E4E6"},"st":"Pronta entrega"},{"id":"macminim5pro47","cat":"Mac","fam":"Mac mini","n":"Mac mini M5 Pro","art":"mini","uso":["estudos","pro","trabalho"],"caps":{"24GB · 512GB":15490,"64GB · 1TB":24990},"cores":["Prata"],"hex":{"Prata":"#c8c8c6"},"st":"Somente encomenda"},{"id":"macminim648","cat":"Mac","fam":"Mac mini","n":"Mac mini M6","art":"mini","uso":["estudos","trabalho"],"caps":{"16GB · 256GB":7490,"16GB · 512GB":9490,"24GB · 512GB":12990,"32GB · 1TB":15990},"cores":["Prata"],"hex":{"Prata":"#e3e4e6"},"st":"Pronta entrega"},{"id":"macminim4pro49","cat":"Mac","fam":"Mac mini","n":"Mac mini M4 Pro","art":"mini","uso":["estudos","pro","trabalho"],"caps":{"24GB · 512GB":12490},"cores":["Prata"],"hex":{"Prata":"#e3e4e6"},"st":"Pronta entrega"},{"id":"macstudiom5max50","cat":"Mac","fam":"Mac Studio e iMac","n":"Mac Studio M5 Max","art":"mini","uso":["trabalho"],"caps":{"36GB · 512GB":23990},"cores":["Prata"],"hex":{"Prata":"#e3e4e6"},"st":"Pronta entrega"},{"id":"imacm42451","cat":"Mac","fam":"Mac Studio e iMac","n":"iMac M4 24”","art":"imac","uso":["trabalho"],"caps":{"16GB · 256GB":12790},"cores":["Prateado"],"hex":{"Prateado":"#d0d0d0"},"st":""},{"id":"macbookprom4pro16252","cat":"Mac","fam":"MacBook Pro M4 Pro","n":"MacBook Pro M4 Pro 16.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"24GB · 512GB":17990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#20242a","Silver":"#e3e4e6"},"st":"Pronta entrega"},{"id":"macbookprom4max16253","cat":"Mac","fam":"MacBook Pro M4 Max","n":"MacBook Pro M4 Max 16.2”","art":"laptop","uso":["pro","trabalho"],"caps":{"36GB · 1TB":23990},"cores":["Space Black","Silver"],"hex":{"Space Black":"#20242a","Silver":"#e3e4e6"},"st":"Pronta entrega"},{"id":"ipad11a163","cat":"iPad","fam":"","n":"iPad 11ª (A16)","art":"tablet","uso":["estudos"],"caps":{"128GB":3290,"256GB":4490},"cores":["Azul","Rosa","Prata"],"hex":{"Azul":"#7EA6C8","Rosa":"#E6B8C1","Prata":"#E3E4E6"},"st":"Oferta limitada"},{"id":"ipadair","cat":"iPad","fam":"","n":"iPad Air M4 11”","art":"tablet","uso":["estudos"],"caps":{"128GB":5690,"256GB":6990},"cores":["Cinza-espacial","Azul","Roxo","Estelar"],"hex":{"Cinza-espacial":"#6E7074","Azul":"#7EA6C8","Roxo":"#B8A6D9","Estelar":"#E7E4DA"},"st":"Pronta entrega"},{"id":"ipadairm41316","cat":"iPad","fam":"","n":"iPad Air M4 13”","art":"tablet","uso":["estudos"],"caps":{"128GB":7990,"256GB":8990},"cores":["Cinza-espacial","Azul","Roxo","Estelar"],"hex":{"Cinza-espacial":"#6E7074","Azul":"#7EA6C8","Roxo":"#B8A6D9","Estelar":"#E7E4DA"},"st":"Pronta entrega"},{"id":"ipadprom51128","cat":"iPad","fam":"","n":"iPad Pro M5 11”","art":"tablet","uso":["estudos","pro"],"caps":{"256GB":10890,"512GB":9490},"cores":["Preto-espacial","Prata"],"hex":{"Preto-espacial":"#20242A","Prata":"#E3E4E6"},"st":"Pronta entrega"},{"id":"ipadprom51330","cat":"iPad","fam":"","n":"iPad Pro M5 13”","art":"tablet","uso":["estudos","pro"],"caps":{"256GB":10290,"512GB":11190,"1TB":12990},"cores":["Preto-espacial","Prata"],"hex":{"Preto-espacial":"#20242A","Prata":"#E3E4E6"},"st":"Pronta entrega"},{"id":"ipadmini735","cat":"iPad","fam":"","n":"iPad mini 7","art":"tablet","uso":["estudos"],"caps":{"128GB":4990,"256GB":5990},"cores":["Roxo","Azul","Estelar","Cinza-espacial"],"hex":{"Roxo":"#B8A6D9","Azul":"#7EA6C8","Estelar":"#E7E4DA","Cinza-espacial":"#6E7074"},"st":"Pronta entrega"},{"id":"applewatchse325","cat":"Watch","fam":"","n":"Apple Watch SE 3","art":"watch","uso":["custo"],"caps":{"40mm":2190,"44mm":2290},"cores":["Starlight","Midnight"],"hex":{"Starlight":"#e7e1d4","Midnight":"#2b3038"},"st":"Pronta entrega"},{"id":"applewatchseries1240","cat":"Watch","fam":"","n":"Apple Watch Series 12","art":"watch","uso":["custo"],"caps":{"42mm":3190,"46mm":3990},"cores":["Dark Bronze","Space Gray","Black","Light Gold"],"hex":{"Space Gray":"#817f7e","Black":"#393534","Light Gold":"#c3b09c","Dark Bronze":"#94775e"},"st":"Pronta entrega"},{"id":"applewatchultra327","cat":"Watch","fam":"","n":"Apple Watch Ultra 3 + Cellular","art":"watch","uso":["custo"],"caps":{"49mm":5490},"cores":["Black","Natural"],"hex":{"Black":"#353432","Natural":"#d5cac0"},"st":"Pronta entrega"},{"id":"applewatchultra442","cat":"Watch","fam":"","n":"Apple Watch Ultra 4 + Cellular","art":"watch","uso":["custo"],"caps":{"49mm":5990},"cores":["Black","Natural"],"hex":{"Black":"#373634","Natural":"#ded3c9"},"st":"Oferta limitada"},{"id":"airpods41","cat":"AirPods","fam":"","n":"AirPods 4","art":"pods","uso":["custo","estudos"],"caps":{"Único":1090},"cores":["Branco"],"hex":{"Branco":"#F3F3F1"},"st":"Pronta entrega"},{"id":"airpods4anc6","cat":"AirPods","fam":"","n":"AirPods 4 ANC","art":"pods","uso":["custo","estudos"],"caps":{"Único":1190},"cores":["Branco"],"hex":{"Branco":"#F3F3F1"},"st":"Pronta entrega"},{"id":"airpods5estojodere18","cat":"AirPods","fam":"","n":"AirPods 5 (Estojo de Recarga)","art":"pods","uso":["custo","estudos"],"caps":{"Único":1490},"cores":["Branco"],"hex":{"Branco":"#f4f4f1"},"st":"Últimas unidades"},{"id":"airpods3","cat":"AirPods","fam":"","n":"AirPods Pro 3","art":"pods","uso":["custo","estudos"],"caps":{"Único":1890},"cores":["Branco"],"hex":{"Branco":"#f3f3f1"},"st":"Pronta entrega"},{"id":"airpodsmaxusbc19","cat":"AirPods","fam":"","n":"AirPods Max USB-C","art":"pods","uso":["custo","estudos"],"caps":{"Único":3690},"cores":["Meia-noite","Azul","Roxo","Estelar","Laranja"],"hex":{"Meia-noite":"#3a3f47","Azul":"#a9c3d3","Roxo":"#b8a6d9","Estelar":"#e7e4da","Laranja":"#f3b48e"},"st":"Pronta entrega"},{"id":"magictrackpad0","cat":"Acessórios","fam":"","n":"Magic Trackpad","art":"mouse","uso":["custo"],"caps":{"Único":1190},"cores":["Branco","Preto"],"hex":{"Branco":"#f3f3f1","Preto":"#1e1e1f"},"st":"Pronta entrega"},{"id":"applepencilpro2","cat":"Acessórios","fam":"","n":"Apple Pencil Pro","art":"pencil","uso":["custo"],"caps":{"Único":990},"cores":["Branco"],"hex":{"Branco":"#F3F3F1"},"st":"Pronta entrega"},{"id":"applepencilusbc7","cat":"Acessórios","fam":"","n":"Apple Pencil USB-C","art":"pencil","uso":["custo"],"caps":{"Único":790},"cores":["Branco"],"hex":{"Branco":"#F3F3F1"},"st":"Pronta entrega"},{"id":"airtagpack410","cat":"Acessórios","fam":"","n":"AirTag Pack 4","art":"pods","uso":["custo","estudos"],"caps":{"Único":790},"cores":["Branco"],"hex":{"Branco":"#F3F3F1"},"st":"Pronta entrega"},{"id":"magicmouseusbc21","cat":"Acessórios","fam":"","n":"Magic Mouse (USB-C)","art":"mouse","uso":["custo"],"caps":{"Único":790},"cores":["Branco"],"hex":{"Branco":"#F3F3F1"},"st":"Pronta entrega"},{"id":"magicmouseusbcspac22","cat":"Acessórios","fam":"","n":"Magic Mouse (USB-C) Space Gray","art":"mouse","uso":["custo"],"caps":{"Único":890},"cores":["Space Gray"],"hex":{"Space Gray":"#1d1d1f"},"st":"Pronta entrega"}];
+// PREÇOS DO DIA: vêm de precos.json (gerado a partir da planilha). Preço = à venda; null = "Sob consulta"; false = oculto.
+// Linha atualizada todo dia pela planilha "iStorella Preços do Dia" (não editar à mão):
+const PRECOS_DO_DIA=window.PRECOS_EXT||{"atualizado":"2026-12-07","taxa":{"1":5.73,"2":6.28,"3":7.08,"4":7.88,"5":8.68,"6":9.48,"7":10.28,"8":11.08,"9":11.88,"10":12.68,"11":13.48,"12":14.28,"13":14.98,"14":15.73,"15":16.48,"16":17.23,"17":17.98,"18":18.73},"precos":{"ip18p|256GB":8990,"ip18p|512GB":10990,"ip18p|1TB":12990,"ip18p|2TB":null,"ip18pm|256GB":9990,"ip18pm|512GB":11690,"ip18pm|1TB":14799,"ip18pm|2TB":19990,"ipduo|256GB":15699,"ipduo|512GB":17199,"ipduo|1TB":23990,"iphone17pro8|256GB":8290,"iphone17pro8|512GB":9090,"iphone17pro8|1TB":null,"ip17pm|256GB":8590,"ip17pm|512GB":9699,"ip17pm|1TB":11599,"ip17pm|2TB":12790,"iphone17e29|256GB":5099,"ip17|256GB":5990,"iphone17air33|256GB":6299,"iphone17air33|512GB":7190,"iphone1636|128GB":5290,"iphone16e37|256GB":4390,"iphone1539|128GB":4490,"mbneo|8GB · 256GB":6190,"mbneo512|8GB · 512GB":6949,"mba5|16GB · 512GB":8790,"mba5|16GB · 1TB":11990,"mba5|24GB · 1TB":13990,"macbookairm515320|16GB · 512GB":11349,"macbookairm515320|16GB · 1TB":13490,"macbookairm515320|24GB · 1TB":15490,"macbookprom514232|16GB · 1TB":14799,"macbookprom514232|24GB · 1TB":null,"macbookprom514232|32GB · 1TB":20899,"macbookprom614234|16GB · 1TB":16990,"macbookprom614234|24GB · 1TB":null,"macbookprom614234|32GB · 1TB":null,"macbookprom5pro14238|24GB · 1TB":18990,"macbookprom5pro14238|24GB · 2TB":20990,"macbookprom5pro14238|48GB · 1TB":null,"macbookprom5pro16241|24GB · 1TB":21990,"macbookprom5pro16241|48GB · 1TB":28990,"mbpt|14.2” · 24GB · 1TB":25990,"mbpt|16.3” · 24GB · 1TB":30990,"macbookprom5max14244|36GB · 2TB":30899,"macbookprom5max14244|48GB · 2TB":null,"macbookprom5max14244|64GB · 2TB":null,"macbookprom5max16245|36GB · 2TB":31990,"macbookprom5max16245|48GB · 2TB":null,"macbookprom5max16245|64GB · 2TB":null,"macminim446|16GB · 256GB":6790,"macminim446|16GB · 512GB":7790,"macminim446|24GB · 512GB":null,"macminim5pro47|24GB · 512GB":null,"macminim5pro47|64GB · 1TB":null,"macminim648|16GB · 256GB":7799,"macminim648|16GB · 512GB":9490,"macminim648|24GB · 512GB":null,"macminim648|32GB · 1TB":null,"macminim4pro49|24GB · 512GB":12790,"macstudiom5max50|36GB · 512GB":23999,"imacm42451|16GB · 256GB":13490,"macbookprom4pro16252|24GB · 512GB":19999,"macbookprom4max16253|36GB · 1TB":null,"ipad11a163|128GB":3690,"ipad11a163|256GB":4590,"ipadair|128GB":5699,"ipadair|256GB":null,"ipadairm41316|128GB":null,"ipadairm41316|256GB":null,"ipadprom51128|256GB":null,"ipadprom51128|512GB":null,"ipadprom51330|256GB":10290,"ipadprom51330|512GB":11299,"ipadprom51330|1TB":null,"ipadmini735|128GB":4990,"ipadmini735|256GB":5990,"applewatchse325|40mm":2490,"applewatchse325|44mm":2499,"applewatchseries1240|42mm":3199,"applewatchseries1240|46mm":3990,"applewatchultra327|49mm":5490,"applewatchultra442|49mm":5999,"airpods41|Único":1290,"airpods4anc6|Único":1449,"airpods5estojodere18|Único":1549,"airpods3|Único":1999,"airpodsmaxusbc19|Único":3690,"magictrackpad0|Único":1790,"applepencilpro2|Único":1290,"applepencilusbc7|Único":1099,"airtagpack410|Único":1190,"magicmouseusbc21|Único":1199,"magicmouseusbcspac22|Único":1199}};
+let P=ALLP;
+const aplicaPrecos=j=>{if(!j||!j.precos)return;if(j.taxa)for(const k in j.taxa)TAXA[k]=j.taxa[k];P=ALLP.map(p=>{const caps={};for(const c in p.caps){const k=p.id+"|"+c;const v=k in j.precos?j.precos[k]:p.caps[c];if(v!==false)caps[c]=v}return{...p,caps}}).filter(p=>Object.keys(p.caps).length);for(const id in sel){const p=P.find(x=>x.id===id);if(!p||!(sel[id].cap in p.caps))delete sel[id]}};
+const HEX={'Prateado':'#e3e4e6','Preto':'#1e1e1f','Azul':'#9fb6d6','Burgundy':'#5a1620','Laranja':'#e3793b','Roxo':'#c9b6e4','Branco':'#f5f5f2','Amarelo':'#f1df8c','Rosa':'#f2c9cf','Estelar':'#efe6d6','Meia-noite':'#2b3240','Preto espacial':'#2c2c2e','Cinza espacial':'#7d7e80','Dark Bronze':'#5b4a3a','Starlight':'#efe6d6'};
+const CATS=[['Campeões','star'],['iPhone','phone'],['Mac','laptop'],['iPad','tablet'],['Watch','watch'],['AirPods','pods'],['Acessórios','plug']];
+const CAMPEOES=['ip18pm','ip18p','ipduo','mbpt','ip17pm','mba5','mbneo','ipadair','airpods3'];
+// FOTOS por modelo e cor: IMG['id-do-produto']={'Cor':'arquivo.png'}. Sem foto, aparece o desenho.
+const IMG={};
+IMG.ip18pm={'Burgundy':'ip18pro-burgundy.webp','Black':'ip18pro-black.webp','Glacier Blue':'ip18pro-glacier.webp','Silver':'ip18pro-silver.webp'};
+IMG.ip18p=IMG.ip18pm;
+IMG.mbpt={'Space Black':'mbpt-spaceblack.webp','Silver':'mbpt-silver.webp'};
+IMG.ip17pm={'Cosmic Orange':'ip17pro-orange.webp','Deep Blue':'ip17pro-deepblue.webp','Silver':'ip17pro-silver.webp'};
+IMG['iphone17pro8']=IMG.ip17pm;
+IMG['mba5']={'Prata':'mba-prata.webp','Meia-noite':'mba-meianoite.webp','Estelar':'mba-estelar.webp','Azul-céu':'mba-azulceu.webp'};
+IMG['macbookairm515320']={'Prata':'mba-prata.webp','Meia-noite':'mba-meianoite.webp','Estelar':'mba-estelar.webp','Azul-céu':'mba-azulceu.webp'};
+IMG.mbneo512=IMG.mbneo={'Indigo':'neo-indigo.webp','Silver':'neo-silver.webp','Blush':'neo-blush.webp','Citrus':'neo-citrus.webp'};
+IMG['ipadair']={'Cinza-espacial':'ipadair-cinza.webp','Azul':'ipadair-azul.webp','Roxo':'ipadair-roxo.webp','Estelar':'ipadair-estelar.webp'};
+IMG['ipadairm41316']={'Cinza-espacial':'ipadair-cinza.webp','Azul':'ipadair-azul.webp','Roxo':'ipadair-roxo.webp','Estelar':'ipadair-estelar.webp'};
+IMG.airpods3={'Branco':'airpodspro3.webp'};
+IMG['iphone17air33']={'Azul-céu':'ip17air-azulceu.webp','Preto-espacial':'ip17air-preto.webp','Branco-nuvem':'ip17air-branco.webp','Dourado-claro':'ip17air-dourado.webp'};
+IMG.ip17={'Lavanda':'ip17-lavanda.webp','Azul-névoa':'ip17-azul.webp','Verde-acinzentado':'ip17-verde.webp','Preto':'ip17-preto.webp','Branco':'ip17-branco.webp'};
+IMG['iphone17e29']={'Branco':'ip17e-branco.webp','Preto':'ip17e-preto.webp','Rosa-pálido':'ip17e-rosa.webp'};
+IMG['iphone1636']={'Ultramarino':'ip16-ultramarino.webp','Verde':'ip16-verde.webp','Rosa':'ip16-rosa.webp','Branco':'ip16-branco.webp','Preto':'ip16-preto.webp'};
+IMG['iphone16e37']={'Branco':'ip16e-branco.webp','Preto':'ip16e-preto.webp'};
+IMG['iphone1539']={'Azul':'ip15-azul.webp','Rosa':'ip15-rosa.webp','Preto':'ip15-preto.webp'};
+const MBP={'Space Black':'mbpt-spaceblack.webp','Preto-espacial':'mbpt-spaceblack.webp','Silver':'mbpt-silver.webp','Prata':'mbpt-silver.webp'};
+IMG['macbookprom514232']=MBP;
+IMG['macbookprom614234']=MBP;
+IMG['macbookprom4pro16252']=MBP;
+IMG['macbookprom5pro14238']=MBP;
+IMG['macbookprom5pro16241']=MBP;
+IMG['macbookprom4max16253']=MBP;
+IMG['macbookprom5max14244']=MBP;
+IMG['macbookprom5max16245']=MBP;
+const MINI={'Prata':'macmini-prata.webp','Silver':'macmini-prata.webp'};
+IMG['macminim446']=MINI;
+IMG['macminim648']=MINI;
+IMG['macminim4pro49']=MINI;
+IMG['macminim5pro47']=MINI;
+IMG['macstudiom5max50']={'Prata':'macstudio.webp'};
+IMG['imacm42451']={'Prateado':'imac-prateado.webp'};
+IMG['ipad11a163']={'Azul':'ipad11-azul.webp','Rosa':'ipad11-rosa.webp','Prata':'ipad11-prata.webp'};
+const IPP={'Preto-espacial':'ipadpro-preto.webp','Space Black':'ipadpro-preto.webp','Prata':'ipadpro-prata.webp','Silver':'ipadpro-prata.webp'};
+IMG['ipadprom51128']=IPP;
+IMG['ipadprom51330']=IPP;
+IMG['ipadmini735']={'Roxo':'ipadmini-roxo.webp','Azul':'ipadmini-azul.webp','Estelar':'ipadmini-estelar.webp','Cinza-espacial':'ipadmini-cinza.webp'};
+IMG['applewatchse325']={'Starlight':'se3-starlight.webp','Midnight':'se3-midnight.webp'};
+IMG['applewatchseries1240']={'Dark Bronze':'s12-darkbronze.webp','Space Gray':'s12-spacegray.webp','Black':'s12-black.webp','Light Gold':'s12-lightgold.webp'};
+IMG['applewatchultra327']={'Black':'ultra3-black.webp','Natural':'ultra3-natural.webp'};
+IMG['applewatchultra442']={'Black':'ultra4-black.webp','Natural':'ultra4-natural.webp'};
+IMG['airpods41']={'Branco':'airpods4.webp'};
+IMG['airpods4anc6']={'Branco':'airpods4.webp'};
+IMG['airpods5estojodere18']={'Branco':'airpods5.webp'};
+IMG['airpodsmaxusbc19']={'Meia-noite':'airpodsmax-meianoite.webp','Azul':'airpodsmax-azul.webp','Roxo':'airpodsmax-roxo.webp','Estelar':'airpodsmax-estelar.webp','Laranja':'airpodsmax-laranja.webp'};
+IMG['applepencilpro2']={"Branco": "pencilpro.webp"};
+IMG['applepencilusbc7']={"Branco": "pencilusbc.webp"};
+IMG['magicmouseusbc21']={"Branco": "mouse-branco.webp"};
+IMG['magicmouseusbcspac22']={"Space Gray": "mouse-preto.webp"};
+IMG['magictrackpad0']={"Branco": "trackpad-branco.webp", "Preto": "trackpad-preto.webp"};
+IMG['airtagpack410']={"Branco": "airtag.webp"};
+IMG.ipduo={'Night Sky':'duo-nightsky.webp','Star White':'duo-starwhite.webp'};
+const cx=(p,c)=>(p.hex&&p.hex[c])||HEX[c]||'#8e8e93';
+const USOS=[['estudos','Faculdade e estudos'],['trabalho','Trabalho'],['fotos','Fotos e vídeos'],['custo','Melhor custo-benefício'],['pro','Uso profissional pesado']];
+
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:v%1?2:0});
+const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cartao=(pix,n)=>pix/(1-TAXA[n]/100);
+const $=id=>document.getElementById(id);
+
+const ICON={
+star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 5h2"/>',
+laptop:'<rect x="4.5" y="5" width="15" height="10" rx="1.5"/><path d="M2.5 18.5h19"/>',
+tablet:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/>',
+watch:'<rect x="6.5" y="7" width="11" height="10" rx="3"/><path d="M9 7l.7-4h4.6l.7 4M9 17l.7 4h4.6l.7-4"/>',
+pods:'<path d="M5 13a7 7 0 0 1 14 0"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/>',
+plug:'<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
+seal:'<path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</svg>`;
+
+const ART={
+mini:'<svg viewBox="0 0 120 80"><ellipse cx="60" cy="70" rx="46" ry="4" fill="#000" opacity=".12"/><rect x="14" y="24" width="92" height="42" rx="10" fill="var(--dev)" stroke="rgba(0,0,0,.18)"/><rect x="14" y="24" width="92" height="10" rx="5" fill="#fff" opacity=".35"/><circle cx="60" cy="50" r="5" fill="none" stroke="rgba(0,0,0,.25)"/></svg>',
+plugico:'<svg viewBox="0 0 100 110"><rect x="22" y="30" width="56" height="60" rx="14" fill="var(--dev)" stroke="#cfd0d6"/><rect x="38" y="10" width="6" height="22" rx="2" fill="#b9bac0"/><rect x="56" y="10" width="6" height="22" rx="2" fill="#b9bac0"/><rect x="44" y="72" width="12" height="6" rx="2" fill="#9a9aa2"/></svg>',
+phone:'<svg viewBox="0 0 120 150"><g transform="translate(20 6) rotate(-4)"><rect width="58" height="120" rx="13" fill="var(--dev)" stroke="rgba(0,0,0,.18)"/><rect x="4" y="4" width="50" height="112" rx="10" fill="#0d0e12"/><rect x="6" y="6" width="46" height="108" rx="8" fill="url(#g)"/><rect x="21" y="9" width="16" height="5" rx="2.5" fill="#0d0e12"/></g><g transform="translate(58 14) rotate(5)"><rect width="58" height="120" rx="13" fill="var(--dev)" stroke="rgba(0,0,0,.18)"/><rect x="6" y="6" width="26" height="30" rx="9" fill="rgba(0,0,0,.18)"/><circle cx="14" cy="14" r="5.5" fill="#1b1b1d"/><circle cx="25" cy="14" r="5.5" fill="#1b1b1d"/><circle cx="14" cy="27" r="5.5" fill="#1b1b1d"/></g></svg>',
+laptop:'<svg viewBox="0 0 160 100"><rect x="18" y="4" width="124" height="80" rx="7" fill="#1b1c22"/><rect x="23" y="9" width="114" height="70" rx="2" fill="url(#g)"/><path d="M4 86h152l-7 9H11z" fill="var(--dev)" stroke="rgba(0,0,0,.2)"/></svg>',
+imac:'<svg viewBox="0 0 120 110"><rect x="4" y="4" width="112" height="76" rx="6" fill="var(--dev)" stroke="rgba(0,0,0,.15)"/><rect x="9" y="9" width="102" height="60" rx="2" fill="url(#g)"/><path d="M48 80h24l4 22H44z" fill="var(--dev)" stroke="rgba(0,0,0,.15)"/><rect x="34" y="100" width="52" height="5" rx="2.5" fill="#bbb"/></svg>',
+tablet:'<svg viewBox="0 0 100 130"><rect x="4" y="4" width="92" height="122" rx="11" fill="var(--dev)" stroke="rgba(0,0,0,.2)"/><rect x="10" y="10" width="80" height="110" rx="6" fill="url(#g)"/></svg>',
+watch:'<svg viewBox="0 0 80 120"><rect x="22" y="0" width="36" height="28" rx="5" fill="#3a3a3c"/><rect x="22" y="92" width="36" height="28" rx="5" fill="#3a3a3c"/><rect x="8" y="22" width="64" height="76" rx="18" fill="var(--dev)" stroke="rgba(0,0,0,.2)"/><rect x="13" y="27" width="54" height="66" rx="14" fill="#0b0c10"/><circle cx="40" cy="60" r="16" fill="none" stroke="#cba564" stroke-width="5"/><circle cx="40" cy="60" r="9" fill="none" stroke="#f3dc9a" stroke-width="3"/></svg>',
+pods:'<svg viewBox="0 0 110 100"><rect x="12" y="22" width="86" height="70" rx="24" fill="#fff" stroke="#cfd0d6"/><path d="M12 48h86" stroke="#cfd0d6"/><circle cx="55" cy="68" r="3" fill="#9a9ca5"/></svg>',
+pencil:'<svg viewBox="0 0 160 50"><rect x="8" y="18" width="126" height="14" rx="7" fill="#fff" stroke="#cfd0d6"/><path d="M134 18l20 7-20 7z" fill="#cfd0d6"/></svg>',
+mouse:'<svg viewBox="0 0 80 120"><rect x="10" y="6" width="60" height="108" rx="30" fill="var(--dev)" stroke="#cfd0d6"/><path d="M40 6v36" stroke="#cfd0d6"/></svg>'};
+const BIG=(()=>{let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+ let bars='';let x=0;while(x<432){const w=1.5+rnd()*5;const g=['sa','sb','sc'][Math.floor(rnd()*3)];bars+=`<rect x="${104+x}" y="24" width="${Math.min(w,432-x)}" height="256" fill="url(#${g})" opacity="${.45+rnd()*.55}"/>`;x+=w+(rnd()<.06?10+rnd()*14:0)}
+ let apps='';const cols=['#34c759','#0a84ff','#ff9f0a','#ff375f','#bf5af2','#64d2ff','#ffd60a','#30d158','#5e5ce6','#ff453a','#8e8e93','#ac8e68'];for(let j=0;j<4;j++)for(let i=0;i<4;i++)apps+=`<rect x="${336+i*36}" y="${110+j*38}" width="26" height="26" rx="7" fill="${cols[(i+j*4)%12]}"/>`;
+ return {
+ mbpt:`<svg viewBox="0 0 640 320"><defs><linearGradient id="shd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset=".45" stop-color="#5b6f8f"/><stop offset=".7" stop-color="#1a2233"/><stop offset="1" stop-color="#dfe8f7"/></linearGradient><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb3d1"/><stop offset=".5" stop-color="#0e1420"/><stop offset=".8" stop-color="#c9d6ea"/><stop offset="1" stop-color="#f7f3e8"/></linearGradient><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#b9c7dd"/><stop offset=".65" stop-color="#26324a"/><stop offset="1" stop-color="#8da2c4"/></linearGradient></defs><rect x="104" y="24" width="432" height="256" fill="#05070b"/><rect x="92" y="12" width="456" height="280" rx="16" fill="#1c1c1e" stroke="#3a3a3c"/><g>${bars}</g><rect x="104" y="24" width="432" height="256" fill="url(#shd)"/><rect x="306" y="16" width="28" height="7" rx="3.5" fill="#000"/><path d="M40 292h560l-14 16H54z" fill="#2c2c2e"/><rect x="280" y="292" width="80" height="5" rx="2.5" fill="#48484a"/></svg>`,
+ duo:`<svg viewBox="0 0 640 320"><ellipse cx="320" cy="306" rx="210" ry="10" fill="#000" opacity=".12"/><path d="M150 40L318 54V300L150 286Z" fill="#1c1c1e"/><path d="M490 40L322 54V300L490 286Z" fill="#1c1c1e"/><path d="M160 52L314 64V290L160 278Z" fill="url(#wp)"/><path d="M480 52L326 64V290L480 278Z" fill="url(#wp)"/><rect x="176" y="96" width="120" height="150" rx="14" fill="#5b6bd6" opacity=".85"/><g>${apps}</g><line x1="320" y1="54" x2="320" y2="300" stroke="#48484a" stroke-width="2"/><defs><linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4d8"/><stop offset=".6" stop-color="#d9c3a5"/><stop offset="1" stop-color="#b48f6a"/></linearGradient></defs></svg>`,
+ pro:`<svg viewBox="0 0 640 320"><defs><linearGradient id="met" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset=".45" stop-color="#8e8e93"/><stop offset=".55" stop-color="#d1d1d6"/><stop offset="1" stop-color="#636366"/></linearGradient><linearGradient id="bur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2a33"/><stop offset="1" stop-color="#3a0f16"/></linearGradient></defs><text x="320" y="230" text-anchor="middle" font-family="-apple-system,Inter,sans-serif" font-weight="800" font-size="190" letter-spacing="6" fill="url(#met)" opacity=".95">PRO</text><g transform="translate(150 150)"><rect width="340" height="62" rx="18" fill="url(#bur)" stroke="#9c4a54" stroke-width="1.5"/><rect x="12" y="8" width="78" height="46" rx="12" fill="#4a1820"/><circle cx="30" cy="22" r="9" fill="#1a0a0d" stroke="#9c4a54"/><circle cx="56" cy="22" r="9" fill="#1a0a0d" stroke="#9c4a54"/><circle cx="43" cy="42" r="9" fill="#1a0a0d" stroke="#9c4a54"/></g></svg>`,
+ laptop:'',phone:''}})();
+
+// ---------- capa ----------
+const track=$('track'),dots=$('dots');
+track.innerHTML=CAPA.map((c,i)=>`<div class="slide ${c.tema==="light"?"light":""} ${c.layout==="split"?"split":""}" role="group" aria-label="${i+1} de ${CAPA.length}">
+ <div class="stx">${c.selo?`<span class="eb">${esc(c.selo)}</span>`:''}<h1>${esc(c.titulo)}</h1><p>${esc(c.texto)}</p></div>
+ <div class="acts"><a class="btn pri" href="${c.produto?'#catalogo':esc(c.link||'#catalogo')}" data-prod="${esc(c.produto||'')}">${esc(c.botao)}</a><a class="lnk" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá, iStorella! Vim pelo site e quero saber sobre: '+c.titulo)}">Pedir pelo WhatsApp ›</a></div>
+ <div class="art">${c.foto?`<img alt="" src="${esc(c.foto)}">`:(BIG[c.arte]||BIG.laptop)}</div></div>`).join('');
+dots.innerHTML=CAPA.map((c,i)=>`<button aria-label="Ir para ${i+1}" aria-current="${i===0}"></button>`).join('');
+let cur=0,timer=null;
+const stop=()=>{clearInterval(timer);timer=null};
+const go=i=>{cur=(i+CAPA.length)%CAPA.length;track.scrollTo({left:track.clientWidth*cur,behavior:'smooth'})};
+track.addEventListener('scroll',()=>{cur=Math.round(track.scrollLeft/track.clientWidth);[...dots.children].forEach((d,k)=>d.setAttribute('aria-current',k===cur))},{passive:true});
+dots.addEventListener('click',e=>{const i=[...dots.children].indexOf(e.target);if(i>=0){go(i);stop()}});
+$('prevS').onclick=()=>{go(cur-1);stop()};$('nextS').onclick=()=>{go(cur+1);stop()};
+document.querySelector('.banner').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(cur-1);stop()}if(e.key==='ArrowRight'){go(cur+1);stop()}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&CAPA.length>1)timer=setInterval(()=>go(cur+1),6000);
+
+// ---------- catálogo ----------
+let cat='Campeões',uso=null,q='';const sel={};
+const count=c=>c==='Campeões'?CAMPEOES.length:P.filter(p=>p.cat===c).length;
+const shelf=$('shelf'),pills=$('pills'),lista=$('lista');
+const drawFilters=()=>{
+  shelf.innerHTML=CATS.map(([c,i])=>`<button data-c="${c}" aria-pressed="${c===cat&&!uso&&!q}">${ico(i)}<b>${c}</b><small>${c==='Campeões'?'Mais vendidos':count(c)+(count(c)===1?' modelo':' modelos')}</small></button>`).join('');
+  pills.innerHTML=[...CATS.map(c=>c[0]),'Todos'].map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+};
+const pick=c=>{cat=c;uso=null;q='';$('busca').value='';[...$('uso').children].forEach(b=>b.setAttribute('aria-pressed','false'));drawFilters();drawList()};
+shelf.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){pick(b.dataset.c);$('catalogo').scrollIntoView()}});
+pills.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)pick(b.dataset.c)});
+$('busca').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(q){cat='Todos';uso=null}drawFilters();drawList()});
+$('uso').innerHTML=USOS.map(([k,t])=>`<button class="btn" data-u="${k}" aria-pressed="false">${t}</button>`).join('');
+$('ajuda').onclick=()=>$('uso').classList.toggle('on');
+$('uso').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;uso=b.dataset.u;cat='Todos';q='';[...$('uso').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawFilters();drawList();$('catalogo').scrollIntoView()});
+
+const card=p=>{
+  const caps=Object.keys(p.caps);const s=sel[p.id]||(sel[p.id]={cap:caps[0],cor:p.cores[0]});
+  const pix=p.caps[s.cap],de=p.de&&p.de[s.cap];const cons=pix==null;const off=de?Math.round((1-pix/de)*100):0;
+  return `<article class="card" id="c-${p.id}" data-pid="${p.id}"><a class="plate" href="#produto/${p.id}" aria-label="Ver detalhes: ${esc(p.n)}" style="--dev:${cx(p,s.cor)}">${IMG[p.id]&&IMG[p.id][s.cor]?`<img class="ph" src="fotos/${IMG[p.id][s.cor]}" alt="${esc(p.n+' '+s.cor)}" loading="lazy">`:ART[p.art]}${off?`<span class="off">-${off}%</span>`:''}</a>
+  <div class="cb"><div><h3><a class="plink" href="#produto/${p.id}">${esc(p.n)}</a></h3>${p.st?`<div class="st">${esc(p.st.toUpperCase())}</div>`:''}</div>
+  ${caps[0]!=='Único'&&caps[0]!=='Consulte'?`<div><div class="vl">${p.art==='watch'?'Tamanho':'Capacidade'}: <b>${esc(s.cap)}</b></div><div class="vars" role="radiogroup" aria-label="Capacidade de ${esc(p.n)}">${caps.map(c=>`<button class="vchip" role="radio" aria-checked="${c===s.cap}" data-id="${p.id}" data-k="cap" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  <div><div class="vl">Cor: <b>${esc(s.cor)}</b></div><div class="sws" role="radiogroup" aria-label="Cor de ${esc(p.n)}">${p.cores.map(c=>`<button class="sw" role="radio" aria-checked="${c===s.cor}" aria-label="${esc(c)}" title="${esc(c)}" style="--sw:${cx(p,c)}" data-id="${p.id}" data-k="cor" data-v="${esc(c)}"></button>`).join('')}</div></div>
+  <div class="foot">${cons?`<div class="pr"><span class="pix" style="font-size:20px">Sob consulta</span><span class="tt">valor e prazo pelo WhatsApp</span></div><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá, iStorella! Vim pelo site e quero o valor do '+p.n+(s.cap!=='Consulte'?' '+s.cap:'')+' '+s.cor+'.')}">Consultar</a>`:`<div class="pr">${de?`<s>${brl(de)}</s>`:''}<span class="pix">${brl(pix)} <small>no Pix</small></span><span class="cc">18x de ${brl2(cartao(pix,18)/18)}</span><span class="tt">total ${brl2(cartao(pix,18))} no cartão</span></div><button class="btn pri" data-add="${p.id}">Adicionar</button>`}</div></div></article>`;
+};
+const drawList=()=>{
+  let list=P;let title=cat;
+  if(q){list=P.filter(p=>(p.n+' '+p.fam+' '+p.cat).toLowerCase().includes(q));title='Resultados'}
+  else if(uso){list=P.filter(p=>p.uso.includes(uso));title=USOS.find(u=>u[0]===uso)[1]}
+  else if(cat==='Campeões')list=CAMPEOES.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+  else if(cat!=='Todos')list=P.filter(p=>p.cat===cat);
+  if(!list.length){lista.innerHTML=`<div class="empty">Não achamos esse produto aqui. <a class="lnk" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá, iStorella! Procuro: '+q)}">Peça pelo WhatsApp ›</a></div>`;return}
+  const groups=(cat==='Todos'&&!q&&!uso)?CATS.slice(1).map(c=>[c[0],list.filter(p=>p.cat===c[0])]).filter(g=>g[1].length):[[title,list]];
+  lista.innerHTML=groups.map(([t,items])=>{
+    const fams=cat==='Campeões'&&!q&&!uso?[['',items]]:[...new Set(items.map(p=>p.fam))].map(f=>[f,items.filter(p=>p.fam===f)]);
+    return `<div class="cat"><div class="cat-h"><h2>${esc(t)}</h2><span>${items.length} ${items.length===1?'modelo':'modelos'}</span></div>${fams.map(([f,it])=>`${f?`<div class="fam">${esc(f)}</div>`:'<div style="height:14px"></div>'}<div class="grid">${it.map(card).join('')}</div>`).join('')}</div>`}).join('');
+};
+document.addEventListener('click',e=>{
+  const v=e.target.closest('.card [data-k]');
+  if(v){sel[v.dataset.id][v.dataset.k]=v.dataset.v;const p=P.find(x=>x.id===v.dataset.id);const el=v.closest('.card'),box=el.parentNode;el.outerHTML=card(p);const n=box.querySelector(`[data-pid="${p.id}"] [data-k="${v.dataset.k}"][data-v="${CSS.escape(v.dataset.v)}"]`);n&&n.focus();return}
+  const a=e.target.closest('.card [data-add]');if(!a)return;const p=P.find(x=>x.id===a.dataset.add),s=sel[p.id];
+  add({key:p.id+s.cap+s.cor,n:`${p.n} ${s.cap!=='Único'?s.cap:''} ${s.cor}`.replace(/\s+/g,' ').trim(),tipo:'Lacrado',p:p.caps[s.cap]});
+});
+track.addEventListener('click',e=>{const b=e.target.closest('[data-prod]');if(!b||!b.dataset.prod)return;e.preventDefault();stop();if(P.find(p=>p.id===b.dataset.prod))location.hash='produto/'+b.dataset.prod});
+$('verTodos').onclick=e=>{pick('Todos')};
+
+// ---------- página do produto (#produto/id) ----------
+const pdp=$('produto');let pdpImg=0;const homeTitle=document.title;
+const fotos=p=>p.cores.filter(c=>IMG[p.id]&&IMG[p.id][c]);
+const pdpHTML=p=>{
+  const caps=Object.keys(p.caps);const s=sel[p.id]||(sel[p.id]={cap:caps[0],cor:p.cores[0]});
+  const pix=p.caps[s.cap],de=p.de&&p.de[s.cap],off=de?Math.round((1-pix/de)*100):0,cons=pix==null;
+  const fs=fotos(p),img=IMG[p.id]&&IMG[p.id][s.cor];
+  const msg=`Olá, iStorella! Vim pelo site e tenho uma dúvida sobre o ${p.n}${s.cap!=='Único'&&s.cap!=='Consulte'?' '+s.cap:''} ${s.cor}.`;
+  const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  return `<a class="back" href="#catalogo" data-back="${esc(p.cat)}">‹ Voltar para ${esc(p.cat)}</a>
+  <div class="pdp-top"><div><div class="gal-main" style="--dev:${cx(p,s.cor)}">${img?`<img src="fotos/${img}" alt="${esc(p.n+' '+s.cor)}">`:ART[p.art]}${fs.length>1?`<button class="nav l" data-gal="-1" aria-label="Cor anterior">‹</button><button class="nav r" data-gal="1" aria-label="Próxima cor">›</button>`:''}</div>
+  ${fs.length>1?`<div class="thumbs">${fs.map(c=>`<button data-pk="cor" data-v="${esc(c)}" aria-current="${c===s.cor}" aria-label="${esc(c)}"><img src="fotos/${IMG[p.id][c]}" alt=""></button>`).join('')}</div>`:''}</div>
+  <div class="pdp-info"><div><div class="kick">${esc(p.cat)}</div><h1>${esc(p.n)}</h1>${p.st?`<div class="st">${esc(p.st.toUpperCase())}</div>`:''}</div>
+  ${caps[0]!=='Único'&&caps[0]!=='Consulte'?`<div><div class="vl">${p.art==='watch'?'Tamanho':'Capacidade'}: <b>${esc(s.cap)}</b></div><div class="vars" role="radiogroup">${caps.map(c=>`<button class="vchip" role="radio" aria-checked="${c===s.cap}" data-pk="cap" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`:''}
+  <div><div class="vl">Cor: <b>${esc(s.cor)}</b></div><div class="sws" role="radiogroup">${p.cores.map(c=>`<button class="sw" role="radio" aria-checked="${c===s.cor}" aria-label="${esc(c)}" title="${esc(c)}" style="--sw:${cx(p,c)}" data-pk="cor" data-v="${esc(c)}"></button>`).join('')}</div></div>
+  ${cons?`<div class="pbox"><span class="big">Sob consulta</span><span class="tt">valor e prazo pelo WhatsApp</span></div><a class="btn pri addb" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Consultar no WhatsApp</a>`
+  :`<div class="pbox">${de?`<div><s>${brl(de)}</s><span class="tag">-${off}%</span></div>`:''}<span class="big">${brl(pix)} <small>no Pix</small></span><span class="cc">ou 18x de ${brl2(cartao(pix,18)/18)} no cartão</span><span class="tt">Total no cartão: ${brl2(cartao(pix,18))}</span></div>
+  <button class="btn pri addb" data-padd>Adicionar à sacola</button>`}
+  <a class="wlink" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Tirar dúvidas no WhatsApp ›</a>
+  <div class="ben"><div><b>Original e lacrado</b><span>com nota fiscal</span></div><div><b>1 ano de garantia</b><span>Apple</span></div><div><b>Frete grátis com seguro</b><span>para todo o Brasil</span></div><div><b>Entrega no mesmo dia</b><span>em Piracicaba</span></div></div>
+  </div></div>
+  ${rel.length?`<div class="more"><h2>Você também pode gostar</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
+};
+let pdpId=null;
+const route=()=>{
+  const m=location.hash.match(/^#produto\/([\w-]+)/);const p=m&&P.find(x=>x.id===m[1]);
+  if(p){pdpId=p.id;pdp.innerHTML=pdpHTML(p);pdp.hidden=false;document.body.classList.add('on-pdp');document.title=p.n+' | iStorella';window.scrollTo(0,0)}
+  else if(pdpId){pdpId=null;pdp.hidden=true;pdp.innerHTML='';document.body.classList.remove('on-pdp');document.title=homeTitle;drawList();const t=location.hash&&document.getElementById(location.hash.slice(1));t&&setTimeout(()=>t.scrollIntoView(),0)}
+};
+window.addEventListener('hashchange',route);
+pdp.addEventListener('click',e=>{
+  if(!pdpId)return;const p=P.find(x=>x.id===pdpId),s=sel[p.id];
+  const k=e.target.closest('[data-pk]');if(k){s[k.dataset.pk]=k.dataset.v;pdp.innerHTML=pdpHTML(p);return}
+  const g=e.target.closest('[data-gal]');if(g){const fs=fotos(p);const i=(fs.indexOf(s.cor)+ +g.dataset.gal+fs.length)%fs.length;s.cor=fs[i];pdp.innerHTML=pdpHTML(p);return}
+  if(e.target.closest('[data-padd]')){add({key:p.id+s.cap+s.cor,n:`${p.n} ${s.cap!=='Único'?s.cap:''} ${s.cor}`.replace(/\s+/g,' ').trim(),tipo:'Lacrado',p:p.caps[s.cap]});return}
+  const b=e.target.closest('[data-back]');if(b){e.preventDefault();history.pushState(null,'',location.pathname+location.search+'#catalogo');route();pick(b.dataset.back);setTimeout(()=>$('catalogo').scrollIntoView(),20)}
+});
+route();
+
+
+// ---------- sacola ----------
+const drawer=$('drawer');
+let cart=[];try{cart=JSON.parse(localStorage.getItem('ist_cart')||'[]')}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('ist_cart',JSON.stringify(cart))}catch(e){}};
+const open=()=>{drawer.classList.add('on');drawer.setAttribute('aria-hidden','false');renderCart();$('closeCart').focus()};
+const close=()=>{drawer.classList.remove('on');drawer.setAttribute('aria-hidden','true')};
+$('openCart').onclick=open;$('closeCart').onclick=close;$('shade').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const cnt=()=>{$('cartCount').textContent=cart.reduce((a,c)=>a+c.q,0)};
+const add=item=>{const f=cart.find(c=>c.key===item.key);f?f.q++:cart.push({...item,q:1});save();cnt();open()};
+let pay='pix';
+$('parc').innerHTML=Object.keys(TAXA).map(n=>`<option value="${n}"${n==='12'?' selected':''}>${n}x</option>`).join('');
+$('paySeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pay=b.dataset.p;document.querySelectorAll('#paySeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('parcWrap').hidden=pay==='pix';renderCart()});
+$('parc').onchange=()=>renderCart();
+$('entrega').onchange=e=>{$('cepWrap').hidden=!e.target.value.startsWith('Entrega');link()};
+['nome','cep'].forEach(id=>$(id).addEventListener('input',()=>link()));
+function renderCart(){
+  $('lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="line"><span><b>${esc(c.n)}</b><br><small>${esc(c.tipo)} · ${brl(c.p)} no Pix</small></span><span class="q"><button data-m="${i}" aria-label="Diminuir">−</button>${c.q}<button data-pl="${i}" aria-label="Aumentar">+</button></span></div>`).join(''):'<div class="empty" style="margin:0">Sua sacola está vazia.</div>';
+  const pix=cart.reduce((a,c)=>a+c.p*c.q,0),n=+$('parc').value;
+  let t=`<div class="big">${brl(pix)} <small class="note">no Pix</small></div>`;
+  if(pay==='cartao'&&pix)t+=`<div class="note">No cartão: ${n}x de ${brl2(cartao(pix,n)/n)} (total ${brl2(cartao(pix,n))})</div>`;
+  if(pay==='misto'&&pix)t+=`<div class="note">Entrada no Pix + restante em até ${n}x. O valor da entrada é combinado no WhatsApp.</div>`;
+  $('totTxt').innerHTML=t;link();
+}
+$('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m!==undefined){const i=+b.dataset.m;cart[i].q--;if(!cart[i].q)cart.splice(i,1)}else cart[+b.dataset.pl].q++;save();cnt();renderCart()});
+function link(){
+  const pix=cart.reduce((a,c)=>a+c.p*c.q,0),n=+$('parc').value,v=id=>$(id).value.trim();
+  let m=`Olá, iStorella! Vim pelo site${v('nome')?' e meu nome é '+v('nome'):''}.\n\nQuero fechar:\n`+cart.map(c=>`• ${c.q}x ${c.n} (${c.tipo}) - ${brl(c.p*c.q)} no Pix`).join('\n')+`\n\nTotal no Pix: ${brl(pix)}`;
+  m+=pay==='cartao'?`\nPagamento: cartão em ${n}x de ${brl2(cartao(pix,n)/n)}`:pay==='misto'?`\nPagamento: Pix de entrada + restante em ${n}x no cartão`:`\nPagamento: Pix à vista`;
+  m+=`\n${v('entrega')}${!$('cepWrap').hidden&&v('cep')?' - CEP '+v('cep'):''}`;
+  const a=$('waGo');a.href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;a.style.pointerEvents=cart.length?'':'none';a.style.opacity=cart.length?'':'.5';
+}
+const wam=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+$('waIcon').href=wam('Olá, iStorella! Vim pelo site e quero atendimento.');
+$('waFoot').href=wam('Olá, iStorella! Vim pelo site e quero atendimento.');
+$('waTop').href=wam('Olá, iStorella! Vim pelo site e quero atendimento.');
+
+// AVALIAÇÕES reais do Perfil da Empresa no Google (iStorella, 5,0 com 17 avaliações).
+// d = data aproximada da avaliação (o Google mostra só "uma semana atrás" etc.); o tempo é recalculado a cada visita.
+const REV=[
+{nome:'Roberta Fernandes Leandro',d:'2026-11-30',t:'Além da agilidade e da qualidade do atendimento, meus antigos equipamentos participaram da negociação por um valor justo! A Karen é extremamente solicita e simpática, agora que encontrei a Istorella, não vou comprar apple em outro lugar! Obrigada por tudo!'},
+{nome:'Beatriz Rodrigues',d:'2026-11-30',t:'Atendimento incrível! Super atenciosos e passam segurança na compra. Podem comprar sem medo!!'},
+{nome:'Karina Rodrigues Carranza',d:'2026-11-30',t:'Excelente atendimento! Me socorreu fora do horário e super prestativa! Somente elogios!'},
+{nome:'Yasmim Almeida',d:'2026-11-16',t:'Minha experiência com a Storella foi muito boa! Fui bem atendida, tive atenção durante a compra e fiquei muito satisfeita com meu celular. Agradeço pelo atendimento e pela dedicação! ❤️'},
+{nome:'Beatriz Fanti',d:'2026-11-07',t:'Pesquisei muito antes de comprar meu primeiro Macbook e tive uma ótima experiência com a Karen! Sou de outra cidade, Fizemos orçamento, ela me mostrou confiança, aguardou, teve paciência e finalizamos a compra! Produto incrível, em ótimo preço e funcionamento! Atendimento excelente! Obrigada Karen pela atenção e dedicação ao seu trabalho! Podem ir sem medo!'}];
+const ago=d=>{const [y,m,dd]=d.split('-').map(Number);const days=Math.max(0,Math.round((new Date()-new Date(y,m-1,dd))/864e5));
+ if(days<7)return days<=1?'há 1 dia':`há ${days} dias`;if(days<30){const w=Math.round(days/7);return w===1?'há 1 semana':`há ${w} semanas`}
+ if(days<365){const mo=Math.max(1,Math.round(days/30));return mo===1?'há 1 mês':`há ${mo} meses`}const a=Math.round(days/365);return a===1?'há 1 ano':`há ${a} anos`};
+const ini=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const rvs=$('rvs');rvs.innerHTML=REV.map(r=>`<figure class="rv"><span class="y" aria-label="5 estrelas">★★★★★</span><p title="${esc(r.t)}">“${esc(r.t)}”</p><div class="who"><span class="av">${esc(ini(r.nome))}</span><span><b>${esc(r.nome)}</b><small>${ago(r.d)} · Google</small></span></div></figure>`).join('');
+const rvStep=d=>{const c=rvs.querySelector('.rv');rvs.scrollBy({left:d*(c?c.offsetWidth+18:300),behavior:'smooth'})};
+$('rvP').onclick=()=>rvStep(-1);$('rvN').onclick=()=>rvStep(1);
+rvs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')rvStep(-1);if(e.key==='ArrowRight')rvStep(1)});
+
+// INSTAGRAM: publicações recentes do @istorella (link direto para cada post)
+const IGP=[
+['reel','Ddj4xnjKTnZ','Seu próximo Apple é aqui na iStorella'],
+['reel','DgcjVNixigg','Você confiaria mais de R$30 mil na iStorella? Esse cliente confiou.'],
+['reel','DgpjJMqRlZv','Dezembro chegou: o clique de fim de ano com o iPhone 18 Pro'],
+['reel','DgfYuNWq1Sq','O presente de Natal que você deseja pode estar a uma encomenda de distância'],
+['reel','DdkDDC7qeBi','Se a iStorella chegou até você, é porque você procura um produto Apple'],
+['p','DgihD2xo8q_','Novidades da semana na iStorella']];
+const igIco={reel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v5l4.5-2.5z" fill="currentColor"/></svg>',p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>'};
+$('feed').innerHTML=IGP.map(([t,id,c])=>`<a class="post" href="https://www.instagram.com/istorella/${t}/${id}/" target="_blank" rel="noopener"><span class="ty">${t==='reel'?'Reels':'Publicação'}${igIco[t]}</span><p>${esc(c)}</p><small>@istorella · ver no Instagram ›</small></a>`).join('');
+
+// FOTOS DA LOJA: coloque aqui os arquivos das fotos (ex.: 'loja1.jpg'). Vazio = mostra espaços reservados.
+const FOTOS=['loja1.jpg','loja2.jpg','loja3.jpg','loja4.jpg','loja5.jpg','loja6.jpg'];
+{const st=$('fstage'),fd=$('fdots');const list=FOTOS.length?FOTOS:['','',''];
+ st.innerHTML=list.map((f,i)=>`<div class="fslide${i?'':' on'}">${f?`<img src="${esc(f)}" alt="Loja iStorella, foto ${i+1}" loading="lazy">`:`<div class="fph"><img src="logo.png" alt=""><span>Foto ${i+1} da loja</span></div>`}</div>`).join('');
+ fd.innerHTML=list.map((f,i)=>`<button aria-label="Foto ${i+1}" aria-current="${i===0}"></button>`).join('');
+ let fi=0,ft=null;const show=i=>{fi=(i+list.length)%list.length;[...st.children].forEach((s,k)=>s.classList.toggle('on',k===fi));[...fd.children].forEach((d,k)=>d.setAttribute('aria-current',k===fi))};
+ fd.addEventListener('click',e=>{const i=[...fd.children].indexOf(e.target);if(i>=0){show(i);clearInterval(ft);ft=setInterval(()=>show(fi+1),4500)}});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&list.length>1)ft=setInterval(()=>show(fi+1),4500);}
+
+aplicaPrecos(PRECOS_DO_DIA);drawFilters();drawList();cnt();renderCart();route();
+}
+</script>
+</body>
+</html>
