@@ -661,9 +661,16 @@ const card=p=>{
   <div><div class="vl">Cor: <b>${esc(s.cor)}</b></div><div class="sws" role="radiogroup" aria-label="Cor de ${esc(p.n)}">${p.cores.map(c=>`<button class="sw" role="radio" aria-checked="${c===s.cor}" aria-label="${esc(c)}" title="${esc(c)}" style="--sw:${cx(p,c)}" data-id="${p.id}" data-k="cor" data-v="${esc(c)}"></button>`).join('')}</div></div>
   <div class="foot">${cons?`<div class="pr"><span class="pix" style="font-size:20px">Sob consulta</span><span class="tt">valor e prazo pelo WhatsApp</span></div><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent('Olá, iStorella! Vim pelo site e quero o valor do '+p.n+(s.cap!=='Consulte'?' '+s.cap:'')+' '+s.cor+'.')}">Consultar</a>`:`<div class="pr">${de?`<s>${brl(de)}</s>`:''}<span class="pix">${brl(pix)} <small>no Pix</small></span><span class="cc">18x de ${brl2(cartao(pix,18)/18)}</span><span class="tt">total ${brl2(cartao(pix,18))} no cartão</span></div><button class="btn pri" data-add="${p.id}">Adicionar</button>`}</div></div></article>`;
 };
+const nz=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[”"'·,()]/g,' ').replace(/\s+/g,' ');
+const busca=qq=>{const ws=nz(qq).trim().split(' ').filter(Boolean),out=[];
+  P.forEach(p=>{const base=nz(p.n+' '+p.fam+' '+p.cat+' '+p.cores.join(' '));const rest=ws.filter(w=>!base.includes(w));let cap=null;
+    if(rest.length){cap=Object.keys(p.caps).find(c=>{const n=nz(c),k=n.replace(/ /g,'');return rest.every(w=>n.includes(w)||k.includes(w))});if(!cap)return}
+    if(cap)(sel[p.id]||(sel[p.id]={cap,cor:p.cores[0]})).cap=cap;
+    const fr=ws.filter(w=>base.includes(w)).join(' ');out.push([fr&&base.includes(fr)?0:1,p])});
+  return out.sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
 const drawList=()=>{
   let list=P;let title=cat;
-  if(q){list=P.filter(p=>(p.n+' '+p.fam+' '+p.cat).toLowerCase().includes(q));title='Resultados'}
+  if(q){list=busca(q);title='Resultados'}
   else if(uso){list=P.filter(p=>p.uso.includes(uso));title=USOS.find(u=>u[0]===uso)[1]}
   else if(cat==='Campeões')list=CAMPEOES.map(id=>P.find(p=>p.id===id)).filter(Boolean);
   else if(cat!=='Todos')list=P.filter(p=>p.cat===cat);
