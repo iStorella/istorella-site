@@ -1,0 +1,4 @@
+# Site hospedado no Cloudflare desde 12/12/2026.
+# A Netlify ignora todas as publicações (não gasta créditos).
+[build]
+  ignore = "exit 0"
